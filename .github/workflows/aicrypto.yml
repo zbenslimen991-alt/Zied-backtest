@@ -1,9 +1,15 @@
 name: Aicrypto Scanner (external state)
 
 on:
+  # Start the first run on schedule or manually. Each successful run then
+  # queues the next run immediately through workflow_run.
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Aicrypto Scanner (external state)"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
@@ -14,6 +20,7 @@ concurrency:
 
 jobs:
   scan:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 250
     steps:
