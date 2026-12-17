@@ -1,0 +1,799 @@
+<!doctype html>
+<!-- Pages redeploy: split Actualites and Economic Events navigation -->
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>Aicrypto — Centre de pilotage IA</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--surface:#0e131b;--surface2:#121a24;--surface3:#182330;--line:#26313d;--line2:#1d2834;--text:#edf2f7;--muted:#8493a4;--soft:#aeb9c5;--lime:#c6f135;--green:#25c685;--red:#f05c70;--amber:#f0b84b;--blue:#6e9fff;--radius:13px;--shadow:0 12px 34px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.08px}button,input{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,16,.94);border-bottom:1px solid var(--line2);backdrop-filter:blur(18px)}
+.top{max-width:1600px;margin:auto;min-height:70px;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;gap:13px;align-items:center;min-width:0}.logo{width:39px;height:39px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:#10150a;font-weight:950;font-size:21px;box-shadow:0 0 24px #c6f13522}.brand h1{font-size:15px;margin:0;letter-spacing:1.35px;font-weight:850}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px}.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #3a4652;border-radius:5px;padding:3px 7px;color:var(--soft);font-size:10px;font-weight:700;letter-spacing:.45px;vertical-align:middle}.brand .pill{margin-left:7px;color:var(--lime);border-color:#60722d;background:#c6f1350b}
+.status{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #25c68588}.btn{border:1px solid #34404c;border-radius:7px;background:#151e28;color:var(--text);padding:8px 12px;cursor:pointer;transition:.18s}.btn:hover{border-color:var(--lime);color:var(--lime);background:#1a241d}
+.layout{max-width:1600px;margin:auto;padding:23px 28px 30px;display:grid;grid-template-columns:224px minmax(0,1fr);gap:25px}.side{position:sticky;top:92px;align-self:start;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:12px 9px;box-shadow:var(--shadow)}.side:before{content:"WORKSPACE";display:block;color:#657487;font-size:9px;font-weight:800;letter-spacing:1.5px;padding:7px 12px 10px}.nav{position:relative;width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#96a3b2;text-align:left;padding:10px 12px;border-radius:7px;font:inherit;font-size:12px;font-weight:550;cursor:pointer;margin:2px 0;transition:background .16s,color .16s}.nav:hover{background:#18222d;color:#edf2f7}.nav.active{background:#202b19;color:var(--lime);font-weight:700}.nav-group-label{padding:15px 12px 5px;color:#586a7d;font-size:9px;font-weight:850;letter-spacing:1.25px}.nav-group-label:not(:first-child){border-top:1px solid var(--line2);margin-top:9px}.nav-group-toggle{display:none!important}.nav-group-items{display:block!important}.nav-group{display:block!important}.side{max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}.side::-webkit-scrollbar{width:4px}.side::-webkit-scrollbar-thumb{background:#34404c;border-radius:8px}.section .card{margin-bottom:12px}.nav.active:before{content:"";position:absolute;left:-9px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--lime)}
+main{min-width:0}.section{display:none;min-width:0;visibility:visible;animation:sectionIn .22s ease}.section.active{display:block;visibility:visible}@keyframes sectionIn{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:1px 0 20px;padding-bottom:15px;border-bottom:1px solid var(--line2)}.heading h2{font-size:21px;margin:0;font-weight:750;letter-spacing:-.45px}.heading p{margin:4px 0 0;color:var(--muted);font-size:11px}.heading>.pill{white-space:nowrap}.muted{color:var(--muted)}
+.grid{display:grid;gap:13px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#111923,#0e141c 78%);border:1px solid var(--line2);border-radius:var(--radius);padding:17px;min-width:0;box-shadow:0 5px 20px #00000012}.card h3{font-size:12px;margin:0 0 14px;color:#dbe3eb;font-weight:700;letter-spacing:.2px}.kpi-label{color:#8493a4;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}.kpi-value{font-size:27px;font-weight:780;letter-spacing:-1px;margin:8px 0 2px;font-variant-numeric:tabular-nums}.kpi-foot{color:#68798b;font-size:10px}.kpis .card:after{content:"";position:absolute;top:0;left:0;width:34px;height:2px;background:var(--lime);opacity:.8}.two{grid-template-columns:1.2fr .8fr;margin-top:13px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.good{color:var(--green)!important}.bad{color:var(--red)!important}.warn{color:var(--amber)!important}.bar{height:6px;background:#26313d;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--lime),#8eae30);border-radius:20px;transition:width .4s}.metric-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0;font-size:11px}.metric-row strong{font-variant-numeric:tabular-nums;text-align:right;color:#e7edf4;font-weight:650}
+.table-wrap{overflow:auto;border:1px solid var(--line2);border-radius:10px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #202a35;white-space:nowrap}th{font-size:9px;color:#8493a4;font-weight:800;letter-spacing:.8px;text-transform:uppercase;background:#141d27;position:sticky;top:0}td{font-size:11px;color:#cbd5df;font-variant-numeric:tabular-nums}td strong{color:#f1f5f8;font-weight:750}tbody tr{transition:background .14s}tbody tr:hover{background:#18232d}tr:last-child td{border-bottom:0}.empty{padding:30px 18px;text-align:center;color:#77889a;font-size:12px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{background:#0d141c;border:1px solid #2b3743;border-radius:7px;padding:9px 12px;color:var(--text);min-width:190px;outline:none}.search:focus{border-color:var(--lime);box-shadow:0 0 0 2px #c6f13516}.list{display:grid;gap:9px}.item{padding:13px 14px;border:1px solid var(--line2);background:#101720;border-radius:9px;min-width:0}.item strong{display:block;color:#e8eef4;font-size:12px;font-weight:700}.item small{display:block;color:#8190a0;font-size:10px;margin-top:4px}.item p{color:#aab6c2;font-size:11px;margin:8px 0 0;line-height:1.6}.timeline{border-left:1px solid #3a4a36;margin-left:7px;padding-left:17px;display:grid;gap:10px}.timeline .item{position:relative}.timeline .item:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--lime);left:-22px;top:17px;box-shadow:0 0 10px #c6f13555}.footer{color:#647487;font-size:10px;text-align:center;padding:27px 0 8px}.spark{width:100%;height:100px}.spark polyline{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}#lastUpdate{font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr);gap:16px;padding:18px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top{padding:11px 15px;min-height:62px}.layout{display:block;padding:13px 14px 24px}.side{position:sticky;top:62px;z-index:10;display:flex;overflow-x:auto;gap:3px;padding:7px;margin-bottom:17px;border-radius:9px;scrollbar-width:thin}.side:before{display:none}.nav{white-space:nowrap;width:auto;flex:0 0 auto;padding:9px 11px;font-size:11px}.nav.active:before{left:8px;right:8px;top:auto;bottom:-7px;width:auto;height:2px;border-radius:2px}.two{grid-template-columns:1fr}.heading{align-items:flex-start}.heading h2{font-size:19px}}
+@media(max-width:480px){.top{gap:8px}.brand{gap:9px}.logo{width:34px;height:34px}.brand h1{font-size:13px}.brand p{display:none}.status{gap:7px;font-size:0}.status .dot{flex:0 0 7px}.btn{font-size:10px;padding:7px 9px}.layout{padding:11px 10px 20px}.kpis{gap:8px}.card{padding:13px;border-radius:10px}.kpi-value{font-size:23px}.kpi-label{font-size:9px}.kpi-foot{font-size:9px}.three{grid-template-columns:1fr}.heading{gap:8px;margin-bottom:14px;padding-bottom:12px}.heading p{max-width:260px}.heading>.pill{font-size:9px}.metric-row{font-size:10px}.search{min-width:0;width:100%}.toolbar{width:100%}.table-wrap{border-radius:8px}}
+#aiLabDetails{min-width:0;overflow-wrap:anywhere}#aiLabDetails .metric-row{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:start;gap:8px 12px}#aiLabDetails .metric-row>span,#aiLabDetails .metric-row>strong{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}#aiLabDetails .metric-row>strong{text-align:start;direction:auto;unicode-bidi:plaintext}#aiLabDetails .item{min-width:0;overflow-wrap:anywhere}#aiLabDetails .item small{white-space:normal;overflow-wrap:anywhere;word-break:break-word;direction:auto;unicode-bidi:plaintext;line-height:1.8}#aiLabDetails .rejection-reasons{display:grid;gap:9px;margin-top:12px}#aiLabDetails .rejection-reason{padding:11px 12px;border:1px solid var(--line2);border-radius:8px;background:#0c141d;min-width:0}#aiLabDetails .rejection-reason strong{display:block;color:#e8eef4;font-size:11px;overflow-wrap:anywhere;direction:ltr;text-align:left}#aiLabDetails .rejection-reason p{margin:6px 0 0;color:#b7c3cf;font-size:11px;line-height:1.8;white-space:normal;overflow-wrap:anywhere;word-break:break-word;direction:auto;unicode-bidi:plaintext;text-align:start}@media(max-width:480px){#aiLabDetails .metric-row{grid-template-columns:1fr;gap:3px}#aiLabDetails .metric-row>strong{text-align:start;font-size:11px}#aiLabDetails .rejection-reason{padding:10px}}\n@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+ 
+.menu-toggle{display:none;flex:0 0 auto;padding:7px 10px;font-size:17px;line-height:1}
+.menu-overlay{display:none}
+.chart-grid{grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);margin:14px 0}
+.news-overview-kpis{margin-bottom:13px}
+.news-overview-details{margin-bottom:14px}
+.news-sentiment-track{display:flex;height:11px;overflow:hidden;border-radius:20px;background:#26313d;margin:17px 0 14px}
+.news-sentiment-track span{display:block;height:100%;transition:width .3s}
+#newsPositiveBar{background:var(--green)}#newsNeutralBar{background:#657487}#newsNegativeBar{background:var(--red)}
+.news-overview-details .list{gap:7px}
+.news-overview-details .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 11px}
+.news-overview-details .item strong{font-size:11px}
+.news-overview-details .item small{margin:0;white-space:nowrap}
+.chart-card{min-height:245px}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.chart-head h3{margin:0 0 3px}
+.chart-head p{margin:0;color:var(--muted);font-size:10px}
+.chart-area{height:165px;margin-top:12px;position:relative}
+.chart-area svg{width:100%;height:100%;overflow:visible}
+.chart-area .gridline{stroke:#26313d;stroke-width:1;stroke-dasharray:3 5}
+.chart-area .axis-label{fill:#7e8d9d;font-size:9px}
+.chart-area .chart-line{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart-area .chart-fill{fill:url(#chartFill);opacity:.18}
+.chart-area .chart-dot{fill:var(--lime);stroke:#111923;stroke-width:2}
+.chart-note{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:4px}
+.outcome-layout{display:flex;align-items:center;justify-content:center;gap:23px;min-height:174px}
+.donut{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:conic-gradient(var(--green) 0 var(--win-angle),var(--red) var(--win-angle) var(--loss-angle),#657487 var(--loss-angle) 100%)}
+.donut:after{content:attr(data-total);width:88px;height:88px;background:#111923;border-radius:50%;display:grid;place-items:center;color:#edf2f7;font-size:21px;font-weight:800}
+.legend{display:grid;gap:12px;min-width:100px}
+.legend-row{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}
+.legend-row strong{display:block;color:var(--text);font-size:13px}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+@media(max-width:1100px){.chart-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+ .top{justify-content:flex-start}
+ .brand{flex:1}
+ .status{margin-left:auto}
+ .layout{display:block;padding:13px 14px 24px}
+ .side{position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(290px,84vw);height:100dvh;overflow-y:auto;overflow-x:hidden;display:block;margin:0;padding:18px 12px;border-radius:0 14px 14px 0;border-left:0;border-top:0;border-bottom:0;background:#0d141c;box-shadow:20px 0 50px #0009;transform:translateX(-110%);transition:transform .24s ease}
+ .side:before{display:block;padding:14px 12px 17px}
+ .nav{display:flex;width:100%;white-space:normal;padding:12px;margin:3px 0;font-size:12px}
+ .nav.active:before{left:-12px;right:auto;top:8px;bottom:8px;width:3px;height:auto;border-radius:0 3px 3px 0}
+ body.menu-open .side{transform:translateX(0)}
+ body.menu-open .menu-overlay{display:block;position:fixed;inset:0;z-index:30;background:#0009;backdrop-filter:blur(2px)}
+ .chart-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){.outcome-layout{gap:15px}.donut{width:108px;height:108px}.donut:after{width:76px;height:76px}.chart-card{min-height:220px}}
+
+/* Live OKX market ticker */
+.crypto-ticker{display:flex;align-items:center;gap:12px;min-width:0;margin:0 0 14px;padding:9px 0;border:1px solid var(--line2);border-radius:9px;background:linear-gradient(90deg,#101720,#0b1118);overflow:hidden}
+.crypto-ticker-label{flex:0 0 auto;padding:0 12px;color:var(--lime);font-size:9px;font-weight:850;letter-spacing:1px;border-right:1px solid var(--line)}
+.crypto-ticker-viewport{min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.crypto-ticker-track{display:flex;width:max-content;animation:cryptoTickerMove 42s linear infinite;will-change:transform}
+.crypto-ticker:hover .crypto-ticker-track{animation-play-state:paused}
+.crypto-ticker-group{display:flex;align-items:center;gap:25px;flex:0 0 auto;padding-right:25px}
+.crypto-ticker-item{display:flex;align-items:center;gap:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crypto-ticker-symbol{font-size:10px;font-weight:850;color:#e9eff6;letter-spacing:.3px}
+.crypto-ticker-price{font-size:11px;font-weight:750;color:#f3f6f9}
+.crypto-ticker-change{font-size:10px;font-weight:750}
+.crypto-ticker-change.up{color:var(--green)}.crypto-ticker-change.down{color:var(--red)}
+.crypto-ticker-meta{flex:0 0 auto;padding:0 10px;color:var(--muted);font-size:9px;border-left:1px solid var(--line);white-space:nowrap}
+.crypto-ticker-meta.error{color:var(--amber)}
+@keyframes cryptoTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.crypto-ticker{gap:7px;padding:8px 0}.crypto-ticker-label{padding:0 8px;font-size:8px}.crypto-ticker-meta{font-size:8px;padding:0 7px}.crypto-ticker-group{gap:18px;padding-right:18px}.crypto-ticker-price{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.crypto-ticker-track{animation:none}}
+
+
+.exit-method-chart{display:grid;gap:13px;margin-top:14px}
+.exit-method-row{display:grid;grid-template-columns:82px minmax(40px,1fr) 76px;align-items:center;gap:10px}
+.exit-method-name{font-size:11px;font-weight:750;color:var(--text)}
+.exit-method-track{height:13px;border-radius:20px;background:var(--panel2,#202a35);overflow:hidden}
+.exit-method-fill{height:100%;min-width:0;border-radius:20px;transition:width .35s ease}
+.exit-method-fill.tp{background:#a8dc42}.exit-method-fill.sl{background:#ef626b}.exit-method-fill.trailing{background:#4cbfa5}.exit-method-fill.time{background:#7796c9}
+.exit-method-value{text-align:right;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--text)}
+.exit-method-value small{display:block;font-size:9px;font-weight:500;color:var(--muted)}
+.exit-method-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+@media(max-width:560px){.exit-method-row{grid-template-columns:66px minmax(30px,1fr) 68px;gap:7px}.exit-method-name,.exit-method-value{font-size:10px}}
+
+
+/* Additional executive sections */
+.nav-group-label{line-height:1.4}
+#marketMapPanel,#liquidityPanel,#opportunitiesPanel,#modelLabPanel,#riskCenterPanel,#simulatorPanel,#operationsPanel{min-width:0}
+.new-section-list{display:grid;gap:8px}.new-section-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 11px;border:1px solid var(--line2);border-radius:8px;background:#0d151e}.new-section-row strong{font-size:11px;color:var(--text)}.new-section-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.new-section-row .value{font-weight:750;font-size:11px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Collapsible primary navigation */
+.side{display:flex;flex-direction:column;gap:7px;padding:12px 10px 22px}
+.nav-group{border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.012)}
+.nav-group-toggle{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#d7e0e9;text-align:left;padding:13px 11px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.55px;cursor:pointer}
+.nav-group-toggle:hover,.nav-group.expanded>.nav-group-toggle{background:#17232e;color:var(--lime)}
+.nav-group-icon{width:20px;text-align:center;font-size:16px;color:var(--lime)}.nav-group-name{flex:1}
+.nav-group-chevron{color:#8190a0;transition:transform .18s}.nav-group.expanded .nav-group-chevron{transform:rotate(180deg)}
+.nav-group-items{padding:2px 7px 8px;border-top:1px solid var(--line2)}.nav-group-items[hidden]{display:none}
+.side .nav{display:flex;width:100%;white-space:normal;padding:10px 11px;margin:2px 0;font-size:11px;border-radius:7px}
+.side .nav.active{background:#202b19;color:var(--lime)}
+.side .nav.active:before{left:-8px;right:auto;top:7px;bottom:7px;width:3px;height:auto;border-radius:0 3px 3px 0}
+@media(max-width:760px){.side{gap:6px}.nav-group-toggle{padding:14px 12px}.nav-group-items{padding-bottom:7px}}
+
+/* Hidden-by-default navigation drawer on desktop and mobile */
+.layout{display:block!important;max-width:1600px!important}
+.menu-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;padding:8px 11px!important;font-size:17px!important;line-height:1!important}
+.side{
+ position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:0!important;
+ z-index:50!important;width:min(320px,86vw)!important;max-width:86vw!important;height:100dvh!important;
+ max-height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;
+ display:block!important;visibility:visible!important;transform:translateX(-110%)!important;
+ transition:transform .24s ease!important;margin:0!important;padding:18px 12px 24px!important;
+ border:1px solid var(--line2)!important;border-left:0!important;border-top:0!important;border-bottom:0!important;
+ border-radius:0 14px 14px 0!important;background:#0d141c!important;box-shadow:20px 0 50px #0009!important;
+}
+.side:before{display:block!important;padding:14px 12px 17px!important}
+.side .nav-group{display:block!important;width:100%!important;flex:none!important}
+.side .nav-group-items{display:block!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:2px 7px 8px!important}
+.side .nav{display:flex!important;width:100%!important;white-space:normal!important;flex:none!important;padding:11px 12px!important;margin:3px 0!important;font-size:12px!important}
+.side .nav.active:before{left:-12px!important;right:auto!important;top:8px!important;bottom:8px!important;width:3px!important;height:auto!important}
+.menu-overlay{display:none!important}
+body.menu-open .side{transform:translateX(0)!important}
+body.menu-open .menu-overlay{display:block!important;position:fixed!important;inset:0!important;z-index:40!important;background:#0009!important;backdrop-filter:blur(2px)!important}
+.top{justify-content:flex-start!important}
+.brand{flex:1!important;min-width:0!important}
+.status{margin-left:auto!important}
+@media(max-width:760px){
+ .layout{display:block!important;padding:13px 14px 24px!important}
+ .side{width:min(290px,84vw)!important;max-width:84vw!important}
+ .top{padding:11px 15px!important;min-height:62px!important}
+ main{min-width:0!important}
+ .heading h2{font-size:16px!important}
+}
+@media(max-width:480px){
+ .top{gap:8px!important}
+ .brand{gap:9px!important}
+ .logo{width:34px!important;height:34px!important}
+ .brand h1{font-size:13px!important}
+ .brand p{display:none!important}
+ .status{gap:7px!important}
+ .status .dot{flex:0 0 7px!important}
+ .btn{font-size:10px!important;padding:7px 9px!important}
+ .layout{padding:11px 10px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><button class="menu-toggle btn" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><div class="brand"><div class="logo">A</div><div><h1>AICRYPTO <span class="pill">PAPER AI</span></h1><p>Centre de pilotage du marché & intelligence artificielle</p></div></div><div class="status"><span class="dot"></span><span id="connection">Chargement des données…</span><button class="btn" id="refresh">Actualiser</button></div></div></header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="layout">
+<aside class="side" aria-label="Navigation principale"><div class="nav-group"><div class="nav-group-label">COMMAND CENTER</div><div class="nav-group-items"><button class="nav active" data-tab="overview">Vue d'ensemble</button><button class="nav" data-tab="operations">Centre des opérations</button><button class="nav" data-tab="health">État du moteur IA</button></div></div><div class="nav-group"><div class="nav-group-label">MARKET INTELLIGENCE</div><div class="nav-group-items"><button class="nav" data-tab="market-map">Carte du marché</button><button class="nav" data-tab="liquidity">Intelligence de liquidité</button><button class="nav" data-tab="news">Actualités</button><button class="nav" data-tab="economic">Calendrier économique</button></div></div><div class="nav-group"><div class="nav-group-label">SIGNAL CENTER</div><div class="nav-group-items"><button class="nav" data-tab="opportunities">Classement des opportunités</button><button class="nav" data-tab="quality-watch">Opportunités surveillées</button><button class="nav" data-tab="open">Signaux ouverts</button><button class="nav" data-tab="closed">Historique des signaux</button></div></div><div class="nav-group"><div class="nav-group-label">AI INTELLIGENCE</div><div class="nav-group-items"><button class="nav" data-tab="champion">Champion & performance</button><button class="nav" data-tab="model-lab">Laboratoire des modèles</button><button class="nav" data-tab="ai-lab">AI Lab & diagnostics</button><button class="nav" data-tab="evolution">Évolution de l'IA</button><button class="nav" data-tab="genetic-mutations">Mutations génétiques</button></div></div><div class="nav-group"><div class="nav-group-label">RISK & RECOVERY</div><div class="nav-group-items"><button class="nav" data-tab="risk-center">Centre des risques</button><button class="nav" data-tab="risk-monitor">Gestion du risque</button><button class="nav" data-tab="recovery">Pause Champion</button></div></div><div class="nav-group"><div class="nav-group-label">RESEARCH & DEVELOPMENT</div><div class="nav-group-items"><button class="nav" data-tab="simulator">Simulateur de marché</button><button class="nav" data-tab="strategy-arena">Analyse des stratégies</button><button class="nav" data-tab="future">Feuille de route</button></div></div></aside>
+<main>
+<section class="section active" id="overview"><div class="heading"><div><h2>Vue d'ensemble</h2><p>Vue globale des marchés, des signaux et du moteur IA.</p></div><span class="pill" id="lastUpdate">En attente</span></div>
+
+<div class="crypto-ticker" id="cryptoTicker" aria-label="Cours en direct des principales cryptomonnaies">
+ <div class="crypto-ticker-label">MARCHÉ LIVE</div>
+ <div class="crypto-ticker-viewport"><div class="crypto-ticker-track" id="cryptoTickerTrack">
+  <div class="crypto-ticker-group" id="cryptoTickerPrimary"><div class="crypto-ticker-item"><span class="crypto-ticker-symbol">BTC</span><span class="crypto-ticker-price">—</span><span class="crypto-ticker-change">—</span></div></div>
+  <div class="crypto-ticker-group" id="cryptoTickerClone" aria-hidden="true"></div>
+ </div></div>
+ <div class="crypto-ticker-meta" id="cryptoTickerStatus">Connexion…</div>
+</div>
+<!-- Backward-compatible signal counters used by the dashboard renderer. -->
+<div hidden aria-hidden="true"><span id="openCount"></span><span id="closedCount"></span><div id="openBar"></div><div id="closedBar"></div></div>
+<div class="grid kpis" id="exitMethodKpis" style="margin-top:13px">
+<div class="card"><div class="kpi-label">Sorties · TP</div><div class="kpi-value good" id="exitTpCount">—</div><div class="kpi-foot" id="exitTpPct">—</div></div>
+<div class="card"><div class="kpi-label">Sorties · SL</div><div class="kpi-value bad" id="exitSlCount">—</div><div class="kpi-foot" id="exitSlPct">—</div></div>
+<div class="card"><div class="kpi-label">Sorties · Trailing</div><div class="kpi-value good" id="exitTrailingCount">—</div><div class="kpi-foot" id="exitTrailingPct">—</div></div>
+<div class="card"><div class="kpi-label">Sorties · Time Exit</div><div class="kpi-value" id="exitTimeCount">—</div><div class="kpi-foot" id="exitTimePct">—</div></div>
+</div>
+<div class="grid kpis">
+<div class="card"><div class="kpi-label">Signaux ouverts</div><div class="kpi-value" id="kOpen">—</div><div class="kpi-foot">Positions paper en cours</div></div>
+<div class="card"><div class="kpi-label">Entrées intelligentes en attente</div><div class="kpi-value" id="kPending">—</div><div class="kpi-foot">Champion validé · attente de la zone</div></div><div class="card"><div class="kpi-label">Signaux fermés</div><div class="kpi-value" id="kClosed">—</div><div class="kpi-foot">Historique total SQL</div></div>
+<div class="card"><div class="kpi-label">Signaux gagnants</div><div class="kpi-value good" id="kWins">—</div><div class="kpi-foot">Résultat net positif</div></div>
+<div class="card"><div class="kpi-label">Signaux perdants</div><div class="kpi-value bad" id="kLosses">—</div><div class="kpi-foot">Résultat net nul ou négatif</div></div>
+<div class="card"><div class="kpi-label">Taux de réussite</div><div class="kpi-value" id="kWin">—</div><div class="kpi-foot">Sur les signaux fermés</div></div>
+<div class="card"><div class="kpi-label">Rendement moyen</div><div class="kpi-value" id="kReturn">—</div><div class="kpi-foot">Net estimé par signal fermé</div></div>
+<div class="card"><div class="kpi-label">Résultat total</div><div class="kpi-value" id="kTotalReturn">—</div><div class="kpi-foot">Somme de tous les signaux fermés · toutes les bases SQL</div></div></div>
+<div class="grid chart-grid"><div class="card chart-card"><div class="chart-head"><div><h3>Performance cumulée</h3><p>Évolution théorique à partir des signaux clôturés</p></div><select id="performanceRange" class="search" aria-label="Nombre de signaux fermés à analyser"><option value="50">50 derniers</option><option value="100" selected>100 derniers</option><option value="500">500 derniers</option><option value="1000">1000 derniers</option><option value="all">Tous les signaux fermés</option></select></div><div id="performanceChart" class="chart-area"></div></div><div class="card chart-card"><div class="chart-head"><div><h3>Répartition des résultats</h3><p>Gagnants, perdants et équilibre</p></div></div><div id="outcomeChart" class="outcome-layout"></div></div></div><div class="grid two"><div class="card"><h3>Activité du moteur</h3><div class="metric-row"><span>Cycles d'analyse</span><strong id="cycles">—</strong></div><div class="metric-row"><span>Marchés analysés</span><strong id="symbols">—</strong></div><div class="metric-row"><span>Flux timeframe</span><strong id="streams">—</strong></div><div class="metric-row"><span>Erreurs API</span><strong id="errors">—</strong></div><div class="metric-row"><span>Timeframes</span><strong>5m · 15m · 1H · 4H · 1D</strong></div><div class="metric-row"><span>Source</span><strong>OKX Spot / USDT</strong></div></div><div class="card"><div class="chart-head"><div><h3>Répartition des sorties</h3><p>Motif de clôture des signaux · TP, SL, Trailing et Time Exit</p></div></div><div id="exitMethodChart" class="exit-method-chart"><div class="empty">Chargement des statistiques de sortie…</div></div></div></div>
+</section>
+<section class="section" id="open"><div class="heading"><div><h2>Signaux ouverts</h2><p>Suivi des signaux paper actifs, des entrées et des niveaux TP / SL.</p></div><span class="pill" id="openBadge">0 actif</span></div><div class="table-wrap" id="openTable"></div><div class="card" style="margin-top:16px"><div class="heading"><div><h3>Entrées intelligentes en attente</h3><p>Le Champion a validé ces opportunités. Aucune position paper n'est ouverte avant le contact avec la zone. Annulation automatique après 12 heures si la zone n'est pas atteinte.</p></div><span class="pill" id="pendingEntryBadge">0 en attente</span></div><div class="table-wrap" id="pendingEntryTable"></div></div></section>
+<section class="section" id="closed"><div class="heading"><div><h2>Signaux fermés</h2><p>Les 100 derniers signaux clôturés, du plus récent au plus ancien.</p></div><div class="toolbar"><input class="search" id="closedSearch" placeholder="Rechercher une paire…"><span class="pill">100 derniers</span></div></div><div class="table-wrap" id="closedTable"></div></section>
+<section class="section" id="news"><div class="heading"><div><h2>Actualités mondiales</h2><p>Vue globale des informations collectées et analysées au cours des dernières 24 heures.</p></div><span class="pill">100 sources</span></div>
+<div class="grid kpis news-overview-kpis">
+<div class="card"><div class="kpi-label">Articles mondiaux</div><div class="kpi-value" id="newsTotal">—</div><div class="kpi-foot">Tous les articles uniques · 24 h</div></div>
+<div class="card"><div class="kpi-label">Indice de sentiment</div><div class="kpi-value" id="newsSentimentIndex">—</div><div class="kpi-foot">Échelle 0–100 · 50 = neutre</div></div>
+<div class="card"><div class="kpi-label">Actualités positives</div><div class="kpi-value good" id="newsPositive">—</div><div class="kpi-foot" id="newsPositivePct">—</div></div>
+<div class="card"><div class="kpi-label">Actualités négatives</div><div class="kpi-value bad" id="newsNegative">—</div><div class="kpi-foot" id="newsNegativePct">—</div></div>
+</div>
+<div class="grid two news-overview-details">
+<div class="card"><h3>Répartition du sentiment mondial</h3><div class="news-sentiment-track"><span id="newsPositiveBar"></span><span id="newsNeutralBar"></span><span id="newsNegativeBar"></span></div><div class="metric-row"><span><i class="legend-dot" style="display:inline-block;background:var(--green)"></i> Positif</span><strong id="newsPositiveDetail">—</strong></div><div class="metric-row"><span><i class="legend-dot" style="display:inline-block;background:#657487"></i> Neutre</span><strong id="newsNeutralDetail">—</strong></div><div class="metric-row"><span><i class="legend-dot" style="display:inline-block;background:var(--red)"></i> Négatif</span><strong id="newsNegativeDetail">—</strong></div></div>
+<div class="card"><h3>Sources les plus présentes</h3><div id="newsTopSources" class="list"></div><div class="metric-row" style="margin-top:14px"><span>Actualités à fort impact</span><strong class="bad" id="newsHighImpact">—</strong></div><div class="metric-row"><span>Impact moyen</span><strong id="newsMediumImpact">—</strong></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Dernières actualités analysées</h3><div id="newsList" class="list"></div></div><p class="muted" id="newsStatus" style="font-size:11px;margin-top:12px">Fenêtre glissante de 24 heures · Sources publiques.</p></section>
+<section class="section" id="economic"><div class="heading"><div><h2>Événements économiques</h2><p>Calendrier des publications à venir · 24 prochaines heures · compte à rebours en direct.</p></div><span class="pill">Calendrier économique · 24 h</span></div><div class="grid three" style="margin-bottom:13px"><div class="card"><div class="kpi-label">Événements à venir</div><div class="kpi-value" id="econUpcomingCount">—</div><div class="kpi-foot">Prochaines 24 heures</div></div><div class="card"><div class="kpi-label">Impact élevé</div><div class="kpi-value bad" id="econHighCount">—</div><div class="kpi-foot">Événements prioritaires</div></div><div class="card"><div class="kpi-label">Prochaine publication</div><div class="kpi-value" style="font-size:18px" id="econNextCountdown">—</div><div class="kpi-foot" id="econNextName">En attente du calendrier</div></div></div><div class="card"><div id="econList" class="list"></div></div><p class="muted" id="economicStatus" style="font-size:11px;margin-top:12px">Heures affichées en heure tunisienne · compte à rebours actualisé chaque seconde.</p></section>
+<section class="section" id="health"><div class="heading"><div><h2>Santé de l'IA</h2><p>Disponibilité, données d'apprentissage et qualité des cycles.</p></div><span class="pill" id="healthBadge">Diagnostic</span></div><div class="grid three"><div class="card"><div class="kpi-label">Architecture cible</div><div class="kpi-value">50</div><div class="kpi-foot">Couches cachées prévues</div></div><div class="card"><div class="kpi-label">Échantillons fermés</div><div class="kpi-value" id="samples">—</div><div class="kpi-foot">Disponibles pour apprentissage</div></div><div class="card"><div class="kpi-label">Fonctionnalités actives</div><div class="kpi-value" id="features">—</div><div class="kpi-foot">Registre initial dynamique</div></div></div><div class="card" style="margin-top:14px"><h3>Diagnostic du moteur</h3><div id="healthDetails"></div></div></section>
+<section class="section" id="ai-lab"><div class="heading"><div><h2>AI Lab</h2><p>Diagnostic du modèle, qualité des données et dérive des caractéristiques.</p></div><span class="pill">Observabilité IA</span></div><div class="grid three"><div class="card"><h3>Régime actuel du marché</h3><div id="marketRegimeDetails"><div class="empty">En attente des données du marché.</div></div></div><div class="card"><h3>Diagnostic du modèle champion</h3><div id="aiLabDetails"><div class="empty">En attente des diagnostics.</div></div></div><div class="card"><h3>Détection de dérive des données</h3><div id="driftDetails"><div class="empty">En attente de données suffisantes.</div></div></div></div><div class="card" style="margin-top:14px"><h3>Opportunités surveillées · Top 20</h3></div></section>
+<section class="section" id="strategy-arena"><div class="heading"><div><h2>Strategy Arena</h2><p>Comparaison des cohortes de motifs présents à l'entrée. Ce ne sont pas des backtests de stratégies indépendantes.</p></div><span class="pill">Comparaison statistique</span></div><div class="card"><p class="muted" style="font-size:11px">Attribution descriptive des motifs détectés à l’entrée du signal. Un motif n’est pas une stratégie autonome.</p><div id="strategyArenaDetails"><div class="empty">En attente des résultats attribués à une stratégie.</div></div></div></section>
+<section class="section" id="risk-monitor"><div class="heading"><div><h2>Risk Monitor</h2><p>Mesures réalisées sur les signaux clôturés. Ces indicateurs n'altèrent pas les règles Paper Trading.</p></div><span class="pill">Lecture seule</span></div><div class="grid three" id="riskKpis"><div class="card"><div class="empty">En attente des données de risque.</div></div></div><div class="card" style="margin-top:14px"><h3>Détails du risque réalisé</h3><div id="riskDetails"></div></div></section>
+<section class="section" id="evolution"><div class="heading"><div><h2>Évolution de l'IA</h2><p>Suivi des cycles, des échantillons, des motifs et des mutations.</p></div></div><div class="grid three"><div class="card"><div class="kpi-label">Cycles exécutés</div><div class="kpi-value" id="eCycles">—</div></div><div class="card"><div class="kpi-label">Motifs détectés</div><div class="kpi-value" id="patterns">—</div></div><div class="card"><div class="kpi-label">Mutations candidates</div><div class="kpi-value" id="mutations">—</div></div></div><div class="grid two" style="margin-top:14px"><div class="card"><h3>Motifs découverts</h3><div id="patternList" class="list"></div></div><div class="card"><h3>Propositions de mutations</h3><div id="mutationList" class="list"></div></div></div><div class="grid two" style="margin-top:14px"><div class="card"><h3>Historique des modèles</h3><div id="modelHistory" class="list"></div></div><div class="card"><h3>Historique des générations génétiques</h3><div id="geneticHistory" class="list"></div></div></div></section>
+<section class="section" id="genetic-mutations">
+<div class="heading"><div><h2>Mutations génétiques</h2><p>Exploration des nouvelles combinaisons de fonctionnalités proposées par le moteur.</p></div><span class="pill" id="mutationBadge">0 candidates</span></div>
+<div class="grid three">
+<div class="card"><div class="kpi-label">Candidats générés</div><div class="kpi-value" id="mutationTotal">—</div><div class="kpi-foot">Dernier lot enregistré dans data.json</div></div>
+<div class="card"><div class="kpi-label">Origine</div><div class="kpi-value" style="font-size:19px">Genetic mutation</div><div class="kpi-foot">Combinaisons de variables et transformations</div></div>
+<div class="card"><div class="kpi-label">État de validation</div><div class="kpi-value" style="font-size:19px" id="mutationValidationStatus">En cours</div><div class="kpi-foot" id="mutationValidationFoot">Walk-Forward requis avant activation</div></div>
+</div>
+<div class="grid two" style="margin-top:14px"><div class="card"><h3>Évolution du réseau neuronal 50 couches</h3><div id="geneticArchitecture" class="list"><div class="empty">En attente du prochain tournoi.</div></div></div><div class="card"><h3>Features et motifs promus</h3><div id="geneticPatterns" class="list"><div class="empty">Aucune feature évolutive promue pour le moment.</div></div></div></div><div class="card" style="margin-top:14px"><h3>Archive des candidats validés</h3><div id="geneticArchive" class="list"><div class="empty">Aucun candidat n’a encore passé la validation.</div></div></div><div class="card" style="margin-top:14px"><h3>Lot de mutations candidates</h3><p class="muted" style="font-size:12px">Chaque ligne décrit une combinaison proposée : variable de gauche, opération, variable de droite, fenêtre et transformation.</p><div class="table-wrap" id="geneticMutationTable"></div></div>
+<p class="muted" style="font-size:11px;margin-top:12px">Les mutations et motifs doivent réussir une validation Walk-Forward hors échantillon avant d’être promus. Toute promotion ajoute des features à la fin du schéma, conserve les anciennes données et entraîne un candidat Champion comparé à l’ancien modèle sur la même fenêtre.</p>
+</section>
+<section class="section" id="future"><div class="heading"><div><h2>Fonctionnalités & développements futurs</h2><p>Feuille de route technique du projet Aicrypto.</p></div></div><div id="futureList" class="timeline"></div></section>
+<div class="footer">Aicrypto · Tableau de bord en lecture seule · Données servies par data.json · Paper trading uniquement<br><span id="dataFreshness">Vérification de la fraîcheur des données…</span></div>
+<section class="section" id="champion"><div class="heading"><div><h2>Champion · Performance & surveillance</h2><p>Modèle approuvé, résultats réels et détection de dégradation.</p></div><span class="pill">Modèle actif</span></div><div class="card" style="margin-top:12px"><div id="championPanel"><div class="empty">Chargement du modèle approuvé…</div></div></div><div class="card" style="margin-top:12px"><div id="championPerformance"><div class="empty">En attente des signaux attribués au Champion.</div></div></div><div class="card" style="margin-top:12px"><div id="championGuard"><div class="empty">En attente des résultats réalisés du Champion.</div></div></div></section><section class="section" id="recovery"><div class="heading"><div><h2>Centre de récupération</h2><p>Évaluation par lots de 100 clôtures et apprentissage continu.</p></div><span class="pill">Champion · 24h</span></div><div class="card" style="margin-top:12px"><div id="recoveryEngine"><div class="empty">En attente du moteur de récupération.</div></div></div><div class="card" style="margin-top:12px"><div id="trainingReport"><div class="empty">En attente du premier rapport d’apprentissage.</div></div></div></section><section class="section" id="quality-watch"><div class="heading"><div><h2>Opportunités surveillées</h2><p>Liste des opportunités du marché et diagnostic de qualité avant décision.</p></div><span class="pill">Top 20</span></div><div class="card" style="margin-top:12px"><div id="qualityWatchlist"><div class="empty">En attente du scan du marché.</div></div></div></section><section class="section" id="market-map"><div class="heading"><div><h2>Carte du marché</h2><p>Vue transversale des actifs, des performances historiques et des régimes de marché.</p></div><span class="pill">LIVE JSON</span></div><div class="grid two"><div class="card"><h3>Indicateurs principaux</h3><div id="marketMapPanel"><div class="empty">En attente des données…</div></div></div><div class="card"><h3>Détails & diagnostics</h3><div id="marketMapPanelDetails"><div class="empty">En attente des données…</div></div></div></div></section>
+<section class="section" id="liquidity"><div class="heading"><div><h2>Intelligence de liquidité</h2><p>Surveillance des zones d’entrée et des signaux disponibles. Les métriques de carnet d’ordres ne sont pas publiées dans le JSON actuel.</p></div><span class="pill">LIVE JSON</span></div><div class="grid two"><div class="card"><h3>Indicateurs principaux</h3><div id="liquidityPanel"><div class="empty">En attente des données…</div></div></div><div class="card"><h3>Détails & diagnostics</h3><div id="liquidityPanelDetails"><div class="empty">En attente des données…</div></div></div></div></section>
+<section class="section" id="opportunities"><div class="heading"><div><h2>Classement des opportunités</h2><p>Classement indicatif issu du moteur de sélection et de ses diagnostics.</p></div><span class="pill">LIVE JSON</span></div><div class="grid two"><div class="card"><h3>Indicateurs principaux</h3><div id="opportunitiesPanel"><div class="empty">En attente des données…</div></div></div><div class="card"><h3>Détails & diagnostics</h3><div id="opportunitiesPanelDetails"><div class="empty">En attente des données…</div></div></div></div></section>
+<section class="section" id="model-lab"><div class="heading"><div><h2>Laboratoire des modèles</h2><p>Comparaison des modèles, qualité de validation et données d’apprentissage.</p></div><span class="pill">LIVE JSON</span></div><div class="grid two"><div class="card"><h3>Indicateurs principaux</h3><div id="modelLabPanel"><div class="empty">En attente des données…</div></div></div><div class="card"><h3>Détails & diagnostics</h3><div id="modelLabPanelDetails"><div class="empty">En attente des données…</div></div></div></div></section>
+<section class="section" id="risk-center"><div class="heading"><div><h2>Centre des risques</h2><p>Risque du portefeuille papier, performances nettes et alertes.</p></div><span class="pill">LIVE JSON</span></div><div class="grid two"><div class="card"><h3>Indicateurs principaux</h3><div id="riskCenterPanel"><div class="empty">En attente des données…</div></div></div><div class="card"><h3>Détails & diagnostics</h3><div id="riskCenterPanelDetails"><div class="empty">En attente des données…</div></div></div></div></section>
+<section class="section" id="simulator"><div class="heading"><div><h2>Simulateur de marché</h2><p>Résultats des backtests Walk-Forward disponibles. Aucun ordre réel n’est exécuté ici.</p></div><span class="pill">LIVE JSON</span></div><div class="grid two"><div class="card"><h3>Indicateurs principaux</h3><div id="simulatorPanel"><div class="empty">En attente des données…</div></div></div><div class="card"><h3>Détails & diagnostics</h3><div id="simulatorPanelDetails"><div class="empty">En attente des données…</div></div></div></div></section>
+<section class="section" id="operations"><div class="heading"><div><h2>Centre des opérations</h2><p>Santé du moteur, cycles, flux et fraîcheur des données publiées.</p></div><span class="pill">LIVE JSON</span></div><div class="grid two"><div class="card"><h3>Indicateurs principaux</h3><div id="operationsPanel"><div class="empty">En attente des données…</div></div></div><div class="card"><h3>Détails & diagnostics</h3><div id="operationsPanelDetails"><div class="empty">En attente des données…</div></div></div></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);let DATA=null;let ECON_EVENTS=[];
+const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(d);
+const pct=v=>v==null?'—':(Number(v)*100).toFixed(2)+'%';
+const date=v=>{if(v===null||v===undefined||v==='')return'—';const n=Number(v);const d=new Date(typeof v==='number'||(typeof v==='string'&&/^\\d+(\\.\\d+)?$/.test(v))?(String(v).length<13?n*1000:n):v);return isNaN(d.getTime())?String(v):d.toLocaleString('fr-FR',{timeZone:'Africa/Tunis',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});};
+function updateDataFreshness(){
+ const host=$('dataFreshness');if(!host)return;
+ const raw=DATA?.generated_at;const stamp=raw?new Date(raw).getTime():NaN;
+ if(!Number.isFinite(stamp)){host.textContent='Horodatage du JSON indisponible — vérifiez le dernier cycle du scanner.';return;}
+ const age=Math.max(0,Date.now()-stamp);const mins=Math.floor(age/60000);const label=mins<1?'moins d’une minute':mins<60?mins+' min':Math.floor(mins/60)+' h '+(mins%60)+' min';
+ host.textContent='Dernier JSON généré : '+date(raw)+' · âge : '+label+(age>35*60000?' · ATTENTION : données anciennes, scanner ou publication à vérifier.':' · données récentes.');
+}
+const safe=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const safeUrl=v=>{try{const u=new URL(String(v));return ['http:','https:'].includes(u.protocol)?safe(u.href):'#'}catch{return '#'}};
+function table(rows,closed){if(!rows?.length)return'<div class="empty">Aucun signal disponible pour le moment.</div>';return '<table><thead><tr><th>Paire</th><th>Timeframe</th><th>Entrée</th><th>TP (prix)</th><th>SL actuel</th>'+(closed?'':'<th>TP net cible</th><th>TP net minimum</th><th>Trailing · progression</th><th>Profit net verrouillé</th><th>Stratégie IA</th><th>Zone d’entrée</th><th>Source du plan</th><th>Modèle Champion</th>')+(closed?'<th>Sortie exécutée</th><th>Brut</th><th>Net après frais</th><th>Frais</th><th>Slippage + spread</th><th>Coût total</th><th>Clôture</th><th>Motif</th>':'<th>Score IA</th><th>Qualité estimée</th><th>Mémoire</th><th>Ouverture</th>')+'</tr></thead><tbody>'+rows.map(s=>'<tr><td><strong>'+safe(s.symbol)+'</strong></td><td>'+safe(s.timeframe)+'</td><td>'+fmt(s.entry,6)+'</td><td class="good">'+fmt(s.tp,6)+'</td><td class="bad">'+fmt(s.sl,6)+'</td>'+(closed?'<td>'+fmt(s.exit_price,6)+'</td><td class="'+(Number(s.gross_return)>=0?'good':'bad')+'">'+pct(s.gross_return)+'</td><td class="'+(Number(s.net_return)>=0?'good':'bad')+'">'+pct(s.net_return)+'</td><td>'+pct(s.fee_cost_pct)+'</td><td>'+pct(s.execution_cost_pct)+'</td><td>'+pct(s.total_cost_pct)+'</td><td>'+date(s.closed_ts)+'</td><td>'+safe(s.exit_reason)+'</td>':'<td class="good">'+pct(s.tp_net_target_pct)+'</td><td>'+pct(s.tp_min_net_pct)+'</td><td>'+(s.trailing_progress_ratio==null?'Non activé':pct(s.trailing_progress_ratio))+'</td><td class="good">'+pct(s.trailing_locked_net_pct)+'</td><td>'+safe(s.strategy_selected||'—')+'</td><td>'+fmt(s.entry_zone_low,6)+' – '+fmt(s.entry_zone_high,6)+'</td><td>'+safe(s.plan_source||s.strategy_selection_source||'ATR fallback')+'</td><td>'+safe(s.model_version||s.selected_model||'—')+'<small>'+safe(s.model_id||'ID ancien non enregistré')+'</small></td><td>'+pct(s.score)+'</td><td>'+safe(s.signal_quality?.status||'—')+' · RR '+fmt(s.signal_quality?.estimated_net_reward_risk,2)+'</td><td>'+safe(s.market_memory?.similar_samples??0)+' voisins · '+pct(s.market_memory?.weighted_win_rate)+'</td><td>'+date(s.created_ts)+'</td>')+'</tr>').join('')+'</tbody></table>'}
+
+function renderExitMethodChart(exitStats,closedTotal){
+ const host=$('exitMethodChart');if(!host)return;
+ const defs=[
+  {key:'tp',label:'TP',cls:'tp'},
+  {key:'sl',label:'SL',cls:'sl'},
+  {key:'trailing',label:'Trailing',cls:'trailing'},
+  {key:'time_exit',label:'Time Exit',cls:'time'}
+ ];
+ const total=Math.max(0,Number(exitStats?.total??closedTotal??0));
+ const rows=defs.map(item=>{
+  const stat=exitStats?.[item.key]||{};
+  const count=Math.max(0,Number(stat.count??0));
+  const pct=Number.isFinite(Number(stat.percentage))?Number(stat.percentage)*100:(total?count/total*100:0);
+  return {...item,count,pct};
+ });
+ const max=Math.max(1,...rows.map(x=>x.count));
+ host.innerHTML=rows.map(x=>'<div class="exit-method-row"><div class="exit-method-name">'+x.label+'</div><div class="exit-method-track" role="img" aria-label="'+x.label+' : '+x.count+' sorties"><div class="exit-method-fill '+x.cls+'" style="width:'+(x.count/max*100).toFixed(2)+'%"></div></div><div class="exit-method-value">'+x.count.toLocaleString('fr-FR')+'<small>'+x.pct.toFixed(1)+'%</small></div></div>').join('')+'<div class="exit-method-footer"><span>Total : '+total.toLocaleString('fr-FR')+' signaux fermés</span><span>Pourcentage calculé sur le total clôturé</span></div>';
+}
+function renderCharts(closedRows){
+ const allRows=(closedRows||[]).map(x=>Array.isArray(x)?{net_return:x[0],closed_ts:x[1]}:x).filter(x=>x&&x.net_return!=null&&Number.isFinite(Number(x.net_return)));
+ const rangeLimit=$("performanceRange")?.value||"100";
+ const selectedRows=rangeLimit==="all"?allRows:allRows.slice(-Math.max(1,Number(rangeLimit)||100));
+ const rows=selectedRows;
+ const host=$('performanceChart'), donutHost=$('outcomeChart');
+ if(!rows.length){host.innerHTML='<div class="empty">Les performances apparaîtront après la clôture de signaux.</div>';donutHost.innerHTML='<div class="empty">Aucun résultat clôturé disponible.</div>';return;}
+ let equity=100;const values=[equity];rows.forEach(x=>{equity*=1+Number(x.net_return);values.push(equity);});
+ const w=640,h=165,padL=35,padR=12,padT=12,padB=23;
+ const min=Math.min(...values),max=Math.max(...values),range=Math.max(max-min,0.000001);
+ const points=values.map((v,i)=>({x:padL+i*(w-padL-padR)/(values.length-1),y:padT+(max-v)/range*(h-padT-padB)}));
+ const path=points.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+ const area=path+' L '+points[points.length-1].x+' '+(h-padB)+' L '+points[0].x+' '+(h-padB)+' Z';
+ const mid=padT+(h-padT-padB)/2;
+ host.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Courbe de performance cumulée"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c6f135"/><stop offset="1" stop-color="#c6f135" stop-opacity="0"/></linearGradient></defs><line class="gridline" x1="'+padL+'" y1="'+padT+'" x2="'+(w-padR)+'" y2="'+padT+'"/><line class="gridline" x1="'+padL+'" y1="'+mid+'" x2="'+(w-padR)+'" y2="'+mid+'"/><line class="gridline" x1="'+padL+'" y1="'+(h-padB)+'" x2="'+(w-padR)+'" y2="'+(h-padB)+'"/><path class="chart-fill" d="'+area+'"/><path class="chart-line" d="'+path+'"/><circle class="chart-dot" cx="'+points[points.length-1].x+'" cy="'+points[points.length-1].y+'" r="4"/><text class="axis-label" x="2" y="'+(padT+3)+'">'+max.toFixed(1)+'</text><text class="axis-label" x="2" y="'+(h-padB)+'">'+min.toFixed(1)+'</text><text class="axis-label" x="'+padL+'" y="'+(h-5)+'">Début</text><text class="axis-label" x="'+(w-padR-27)+'" y="'+(h-5)+'">Récent</text></svg><div class="chart-note"><span>Indice de départ : 100 · '+rows.length+' / '+allRows.length+' signaux</span><strong class="'+(equity>=100?'good':'bad')+'">'+(equity-100>=0?'+':'')+(equity-100).toFixed(2)+'%</strong></div>';
+ const wins=rows.filter(x=>Number(x.net_return)>0).length,losses=rows.filter(x=>Number(x.net_return)<0).length,flat=rows.length-wins-losses,total=rows.length;
+ const winAngle=wins/total*100,lossAngle=(wins+losses)/total*100;
+ donutHost.innerHTML='<div class="donut" data-total="'+total+'" style="--win-angle:'+winAngle+'%;--loss-angle:'+lossAngle+'%"></div><div class="legend"><div class="legend-row"><i class="legend-dot" style="background:var(--green)"></i><div>Gagnants<strong>'+wins+' · '+(wins/total*100).toFixed(1)+'%</strong></div></div><div class="legend-row"><i class="legend-dot" style="background:var(--red)"></i><div>Perdants<strong>'+losses+' · '+(losses/total*100).toFixed(1)+'%</strong></div></div><div class="legend-row"><i class="legend-dot" style="background:#657487"></i><div>Équilibre<strong>'+flat+'</strong></div></div></div>';
+}
+function renderEconomicCountdown(){
+ const now=Date.now();
+ ECON_EVENTS=ECON_EVENTS.filter(x=>Date.parse(x.event_at)>now&&Date.parse(x.event_at)<=now+86400000);
+ const high=ECON_EVENTS.filter(x=>x.impact==='high').length;
+ $('econUpcomingCount').textContent=ECON_EVENTS.length;
+ $('econHighCount').textContent=high;
+ const next=ECON_EVENTS[0];
+ if(next){
+  const ms=Date.parse(next.event_at)-now;
+  $('econNextCountdown').textContent=countdownText(ms);
+  $('econNextName').textContent=(next.currency||next.country||'')+' · '+next.title;
+ }else{
+  $('econNextCountdown').textContent='—';
+  $('econNextName').textContent='Aucun événement restant dans les 24 heures';
+ }
+ $('econList').innerHTML=ECON_EVENTS.map(x=>{
+  const impact=x.impact==='high'?'bad':x.impact==='medium'?'warn':'muted';
+  const when=new Date(x.event_at).toLocaleString('fr-FR',{timeZone:'Africa/Tunis',hourCycle:'h23',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  return '<div class="item"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><strong><a href="'+safeUrl(x.url||'https://www.forexfactory.com/calendar')+'" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none">'+safe(x.title)+'</a></strong><span class="'+impact+'">'+safe((x.impact||'low').toUpperCase())+'</span></div><small>'+safe(x.currency||x.country||'')+' · '+when+' (Tunisie) · '+safe(x.source||'Calendrier économique')+'</small><div class="metric-row"><span class="muted">Temps restant</span><strong class="good" data-economic-countdown="'+safe(x.id)+'">'+countdownText(Date.parse(x.event_at)-now)+'</strong></div>'+(x.forecast||x.previous?'<p>Prévision : '+safe(x.forecast||'—')+' · Précédente : '+safe(x.previous||'—')+'</p>':'')+'</div>';
+ }).join('')||'<div class="empty">Aucun événement économique programmé dans les prochaines 24 heures, ou calendrier temporairement indisponible.</div>';
+}
+function countdownText(ms){
+ if(!Number.isFinite(ms)||ms<=0)return'Publié';
+ const total=Math.floor(ms/60000),days=Math.floor(total/1440),hours=Math.floor((total%1440)/60),minutes=total%60;
+ if(days)return'dans '+days+' j '+hours+' h';
+ if(hours)return'dans '+hours+' h '+minutes+' min';
+ return'dans '+minutes+' min';
+}
+function pendingEntryTable(rows){
+ if(!rows?.length)return '<div class="empty">Aucune entrée en attente. Les prochaines opportunités validées par le Champion apparaîtront ici.</div>';
+ const body=rows.map(x=>{
+  const low=Number(x.entry_zone_low),high=Number(x.entry_zone_high);
+  const expiry=x.expires_at?new Date(Number(x.expires_at)).toLocaleString('fr-FR',{timeZone:'Africa/Tunis',hourCycle:'h23'}):'—';
+  return '<tr><td><strong>'+safe(x.symbol)+'</strong></td><td>'+safe(x.timeframe)+'</td><td>'+fmt(low,6)+' – '+fmt(high,6)+'</td><td>'+fmt(x.entry_preferred,6)+'</td><td>'+safe(x.model_probability==null?'—':(Number(x.model_probability)*100).toFixed(1)+'%')+'</td><td>'+expiry+'</td></tr>';
+ }).join('');
+ return '<table><thead><tr><th>Actif</th><th>TF</th><th>Zone d’entrée</th><th>Prix préféré</th><th>Probabilité Champion</th><th>Expiration (Tunisie)</th></tr></thead><tbody>'+body+'</tbody></table>';
+}
+function visibleClosedSignals(){return (DATA?.closed_signals||[]).slice(0,100);}
+function removeNullArrayItems(value){if(Array.isArray(value))return value.filter(item=>item!==null&&item!==undefined).map(removeNullArrayItems);if(value&&typeof value==='object'){for(const key of Object.keys(value))value[key]=removeNullArrayItems(value[key]);}return value;}
+function render(d){d=removeNullArrayItems(d);DATA=d;const o=d.overview||{},h=d.ai_health||{},e=d.ai_evolution||{};
+$('connection').textContent='JSON synchronisé';$('lastUpdate').textContent='Mis à jour : '+date(d.generated_at);$('kOpen').textContent=o.signals_open??0;$('kPending').textContent=o.signals_pending_entry??(d.pending_entry_signals||[]).length;$('kClosed').textContent=o.signals_closed??0;$('kWins').textContent=o.winning_signals??0;$('kLosses').textContent=o.losing_signals??0;$('kWin').textContent=pct(o.win_rate);$('kReturn').textContent=pct(o.average_return);const totalReturn=$('kTotalReturn');totalReturn.textContent=pct(o.total_return);totalReturn.className='kpi-value '+(Number(o.total_return)>0?'good':Number(o.total_return)<0?'bad':'');
+const exits=o.exit_statistics||{},closedTotal=Number(exits.total??o.signals_closed??0);
+ renderExitMethodChart(exits,closedTotal);
+[['tp','exitTpCount','exitTpPct'],['sl','exitSlCount','exitSlPct'],['trailing','exitTrailingCount','exitTrailingPct'],['time_exit','exitTimeCount','exitTimePct']].forEach(([key,countId,pctId])=>{const item=exits[key]||{};$(countId).textContent=Number(item.count??0).toLocaleString('fr-FR');$(pctId).textContent=(Number(item.percentage??0)*100).toFixed(2)+'% des '+closedTotal.toLocaleString('fr-FR')+' signaux fermés';});
+$('cycles').textContent=o.cycles??0;$('symbols').textContent=o.symbols_seen??0;$('streams').textContent=o.streams_seen??0;$('errors').textContent=o.api_errors??0;
+$('openCount').textContent=o.signals_open??0;$('closedCount').textContent=o.signals_closed??0;$('openBadge').textContent=(o.signals_open??0)+' actif(s)';$('pendingEntryBadge').textContent=(o.signals_pending_entry??(d.pending_entry_signals||[]).length)+' en attente';
+const total=Math.max(1,(o.signals_open||0)+(o.signals_closed||0));$('openBar').style.width=((o.signals_open||0)/total*100)+'%';$('closedBar').style.width=((o.signals_closed||0)/total*100)+'%';
+$('openTable').innerHTML=table(d.open_signals,false);$('pendingEntryTable').innerHTML=pendingEntryTable(d.pending_entry_signals||[]);$('closedTable').innerHTML=table(visibleClosedSignals(),true);renderCharts(d.closed_performance||d.closed_signals||[]);
+$('samples').textContent=h.closed_learning_samples??0;$('features').textContent=h.active_features??0;$('eCycles').textContent=e.cycles??0;$('patterns').textContent=(e.patterns||[]).length;$('mutations').textContent=(e.mutation_candidates||[]).length;
+$('healthBadge').textContent=h.training_ready?'Données suffisantes':'Apprentissage en collecte';
+$('healthDetails').innerHTML=[['Échantillons fermés',h.closed_learning_samples??0],['Échantillons valides du dernier entraînement',(h.model_training||{}).samples??0],['Registre de fonctionnalités',h.feature_registry_size??0],['Motifs découverts',h.patterns_discovered??0],['Erreurs API',h.api_errors??0],['Catégories d’erreurs',safe(JSON.stringify(h.api_error_categories||{}))],['Intégrité SQLite',(d.database?.health?.status)||'pending'],['Shards SQLite',(d.database?.health?.shards_checked)??0],['Taille totale SQLite',d.database?.total_size_bytes==null?'—':(Number(d.database.total_size_bytes)/1048576).toFixed(1)+' MiB'],['Taille maximale d’un Shard',d.database?.max_shard_size_bytes==null?'—':(Number(d.database.max_shard_size_bytes)/1048576).toFixed(1)+' / '+safe(d.database?.max_shard_mb??'—')+' MiB'],['Limite par Shard',safe(d.database?.max_shard_mb??'—')+' MiB'],['Réseau profond connecté',h.model_connected?'Oui':'Pas encore']].map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('');
+const champion=h.champion||{}, championTest=champion.test||{};
+  const championRows=[
+    ['Modèle approuvé',safe(champion.selected_model||'—')],
+    ['Date d’approbation',champion.accepted_at?safe(new Date(champion.accepted_at).toLocaleString('fr-FR',{timeZone:'Africa/Tunis'})):'—'],
+    ['Seuil de décision',champion.threshold==null?'—':(Number(champion.threshold)*100).toFixed(2)+'%'],
+    ['AUC sur Test',championTest.auc==null?'—':Number(championTest.auc).toFixed(3)],
+    ['Rendement moyen Test',championTest.average_return==null?'—':(Number(championTest.average_return)*100).toFixed(2)+'%'],
+    ['Profit Factor Test',championTest.profit_factor==null?'—':Number(championTest.profit_factor).toFixed(3)],
+    ['Win rate Test',championTest.win_rate==null?'—':(Number(championTest.win_rate)*100).toFixed(1)+'%'],
+    ['Signaux évalués sur Test',safe(championTest.trades??0)],
+    ['Schéma de caractéristiques',safe(champion.feature_schema_hash||'—')]
+  ];
+  $('championPanel').innerHTML=champion.active
+    ? '<div class="metric-row"><span class="muted">État du modèle</span><strong class="good">CHAMPION APPROUVÉ ET ACTIF</strong></div>'+championRows.map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('')
+    : '<div class="metric-row"><span class="muted">État du modèle</span><strong class="bad">ENTRÉES BLOQUÉES — CHAMPION INDISPONIBLE</strong></div><div class="metric-row"><span class="muted">Diagnostic</span><strong>'+safe(champion.status||'unknown')+' · '+safe(champion.reason_code||'unknown')+'</strong></div><p class="muted" style="font-size:11px;margin:8px 0 0">'+safe(champion.reason||'Aucun Champion utilisable. Aucune nouvelle signalisation ne sera ouverte tant que le modèle approuvé ne sera pas restauré.')+'</p>';
+  const cp=d.champion_performance||{};
+  const cpRows=[['Modèle',cp.model_version||'—'],['ID Champion',cp.model_id||'—'],
+    ['Date d’approbation',cp.accepted_at?date(cp.accepted_at):'—'],['Base d’attribution',cp.cohort_basis||'—'],
+    ['Signaux ouverts attribués',cp.open_signals??0],['Signaux clôturés depuis approbation',cp.closed_signals??0],
+    ['Gagnants / perdants',(cp.wins??0)+' / '+(cp.losses??0)],
+    ['Win rate',cp.win_rate==null?'—':(Number(cp.win_rate)*100).toFixed(1)+'%'],
+    ['Rendement moyen net',cp.average_return==null?'—':(Number(cp.average_return)*100).toFixed(3)+'%'],
+    ['Rendement composé',cp.compounded_return==null?'—':(Number(cp.compounded_return)*100).toFixed(2)+'%'],
+    ['Profit Factor',cp.profit_factor==null?'—':Number(cp.profit_factor).toFixed(3)]];
+  $('championPerformance').innerHTML=cpRows.map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('')+
+    '<small>Les anciens signaux sans ID modèle sont attribués par date d’ouverture après approbation lorsque possible.</small>';
+  const monitor=d.champion_performance_monitor||h.champion_performance_monitor||{};
+  const rolling=monitor.rolling||{}, overall=monitor.overall||{};
+  const comparison=monitor.test_to_live_comparison||{};
+  const compareRow=(key,label)=>'<div class="metric-row"><span class="muted">'+label+' · Test / Live</span><strong>'+
+    pfValue(comparison[key]?.test)+' / '+pfValue(comparison[key]?.live_rolling)+'</strong></div>';
+  const monitorStatus=monitor.status==='degraded'
+    ? '<strong class="bad">DÉGRADATION DÉTECTÉE — NOUVELLES ENTRÉES EN PAUSE</strong>'
+    : monitor.status==='healthy'
+      ? '<strong class="good">PERFORMANCE SURVEILLÉE</strong>'
+      : '<strong class="muted">HISTORIQUE EN COURS DE CONSTITUTION</strong>';
+  const pctReturn=v=>v==null?'—':(Number(v)*100).toFixed(3)+'%';
+  const pfValue=v=>v==null?'—':Number(v).toFixed(3);
+  const segmentRows=(monitor.by_symbol_timeframe||[]).slice(0,12);
+  const segmentTable=segmentRows.length
+    ? '<div class="table-wrap"><table><thead><tr><th>Actif · TF</th><th>Trades</th><th>Rendement moyen</th><th>PF</th><th>AUC</th></tr></thead><tbody>'+
+      segmentRows.map(row=>'<tr><td>'+safe(row.key)+'</td><td>'+safe(row.trades)+'</td><td class="'+(Number(row.average_return)<0?'bad':'good')+'">'+pctReturn(row.average_return)+'</td><td>'+pfValue(row.profit_factor)+'</td><td>'+pfValue(row.auc)+'</td></tr>').join('')+
+      '</tbody></table></div>'
+    : '<div class="empty">Pas encore assez de trades par actif et timeframe (minimum '+safe(monitor.minimum_segment_trades??15)+').</div>';
+  const reasons=(monitor.reasons||[]).map(reason=>'<div class="metric-row"><span class="muted">Alerte</span><strong class="bad">'+safe(reason)+'</strong></div>').join('');
+  $('championGuard').innerHTML=
+    '<div class="metric-row"><span class="muted">État</span>'+monitorStatus+'</div>'+
+    '<div class="metric-row"><span class="muted">Trades du Champion</span><strong>'+safe(monitor.cohort_trades??overall.trades??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Fenêtre glissante</span><strong>'+safe(rolling.trades??0)+' / '+safe(monitor.rolling_window??100)+' trades</strong></div>'+
+    '<div class="metric-row"><span class="muted">Rendement moyen glissant</span><strong class="'+(Number(rolling.average_return)<0?'bad':'good')+'">'+pctReturn(rolling.average_return)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Profit Factor glissant</span><strong>'+pfValue(rolling.profit_factor)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">AUC glissant</span><strong>'+pfValue(rolling.auc)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Brier / ECE glissants</span><strong>'+pfValue(rolling.brier)+' / '+pfValue(rolling.ece)+'</strong></div>'+
+    compareRow('auc','AUC')+compareRow('brier','Brier')+compareRow('expected_calibration_error','ECE')+
+    reasons+ '<h4 style="margin-top:14px">Résultats par actif et timeframe</h4>'+segmentTable+
+    '<small>Le garde-fou suspend uniquement les nouvelles entrées; les signaux déjà ouverts continuent d’être suivis et clôturés normalement.</small>';
+  const evaluation=d.champion_evaluation||h.champion_evaluation||{};
+  const last=evaluation.last_evaluation||{};
+  const cooldown=Number(evaluation.cooldown_until||0);
+  const paused=Boolean(evaluation.paused&&cooldown>Date.now());
+  const remaining=paused?Math.max(0,Math.ceil((cooldown-Date.now())/60000)):0;
+  const remainingLabel=remaining>=60?Math.floor(remaining/60)+'h '+(remaining%60)+'m':remaining+'m';
+  const next=evaluation.closes_until_evaluation??100;
+  const statusLabel=paused
+    ? '<strong class="bad">PAUSE DES NOUVELLES ENTRÉES · '+remainingLabel+' restantes</strong>'
+    : '<strong class="good">ENTRÉES AUTORISÉES SI CHAMPION ET LES 4 TÊTES VALIDENT</strong>';
+  const evaluated=last.evaluated_at?new Date(last.evaluated_at).toLocaleString():'Pas encore évalué';
+  $('recoveryEngine').innerHTML=
+    '<div class="metric-row"><span class="muted">État du Champion</span>'+statusLabel+'</div>'+
+    '<div class="metric-row"><span class="muted">Modèle actif</span><strong>'+safe(evaluation.active_model_id||evaluation.model_id||'—')+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Clôtures avant évaluation</span><strong>'+safe(next)+' / 100</strong></div>'+
+    '<div class="metric-row"><span class="muted">Résultat du dernier lot</span><strong>'+safe(last.status||'En attente de 100 nouvelles clôtures')+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Taille du dernier lot</span><strong>'+safe(last.batch_size??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Dernière évaluation</span><strong>'+safe(evaluated)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Apprentissage</span><strong>Toutes les 10 clôtures réelles · même pendant la pause</strong></div>'+
+    '<div class="metric-row"><span class="muted">Signaux ouverts</span><strong>Suivi TP / SL / Trailing / Time Exit maintenu</strong></div>'+
+    '<small>Aucune nouvelle entrée pendant la pause. Les signaux ouverts restent suivis normalement et les entrées en attente ne sont ni annulées ni modifiées. Un nouveau Champion validé et supérieur met fin immédiatement à la pause.</small>';
+  const tr=h.model_training||{};
+  const auc=tr.auc||{}, test=tr.test||{}, tune=tr.tune||{}, bal=tr.class_balance||{};
+  const cfg=tr.model_config||{}, gbm=cfg.gbm||{}, nn=cfg.nn||{}, split=cfg.split||{};
+  const pctTraining=v=>v==null?'—':(Number(v)*100).toFixed(1)+'%';
+  const num=v=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(3);
+  const modelRows=[
+    ['Réseau neuronal',safe(nn.algorithm||'DeepSignalModel MLP')],
+    ['Architecture NN',safe((nn.layers??50)+' couches × '+(nn.width??16)+' neurones')],
+    ['Taille des entrées',safe(cfg.input_features??tr.feature_count??'—')+' caractéristiques'],
+    ['GBM',safe(gbm.algorithm||'HistGradientBoostingClassifier')+' · '+safe(gbm.max_iter??120)+' itérations · LR '+safe(gbm.learning_rate??0.06)],
+    ['Paramètres GBM','Feuilles '+safe(gbm.max_leaf_nodes??15)+' · bins '+safe(gbm.max_bins??63)+' · L2 '+safe(gbm.l2_regularization??2)],
+    ['Apprentissage NN','LR '+safe(nn.learning_rate??0.0002)+' · '+safe(nn.epochs??2)+' époques · signaux clôturés uniquement'],
+    ['Validation chronologique','Train '+pctTraining(split.train??0.60)+' / Tune '+pctTraining(split.tune??0.20)+' / Test '+pctTraining(split.test??0.20)],
+    ['Échantillons réellement utilisés',safe(tr.train_samples??'—')+' / '+safe(tr.tune_samples??'—')+' / '+safe(tr.test_samples??'—')],
+    ['Meilleur candidat Tune',safe(tr.selected_model||'En attente')],
+    ['Statut du champion',tr.accepted?'Candidat accepté — nouveau champion':'Champion précédent conservé'],
+    ['État de la tentative',safe((h.training_status||{}).status||'غير معروف')],
+    ['سبب آخر محاولة',safe((h.training_status||{}).last_reason_detail||(h.training_status||{}).reason||tr.reason_detail||tr.reason||'لا توجد محاولة مسجلة بعد')],
+    ['إشارات جديدة منذ التدريب',safe((h.training_status||{}).new_closed_since_last_training??0)],
+    ['إشارات متبقية لإعادة المحاولة',safe((h.training_status||{}).new_signals_until_retry??'—')]
+  ];
+  const performanceRows=tr.samples?[
+    ['Échantillons valides',safe(tr.samples)],
+    ['AUC GBM / NN / ENS',num(auc.gbm)+' / '+num(auc.nn)+' / '+num(auc.ens)],
+    ['Gate AUC',num(tr.gate_auc)],
+    ['Forward Test AUC indépendant',num((tr.forward_test||{}).auc)],
+    ['Forward Test · rendement moyen',pctTraining((tr.forward_test||{}).average_return)],
+    ['Forward Test · Profit Factor',num((tr.forward_test||{}).profit_factor)],
+    ['Forward Test · trades',safe((tr.forward_test||{}).trades??0)],
+    ['Forward Test · statut',safe((tr.forward_test||{}).status||'pending')],
+    ['Seuil de décision',num(test.threshold)],
+    ['Brier Test',num(test.brier)],
+    ['Calibration',safe((tr.calibration||{}).method||'identity')+' · '+safe((tr.calibration||{}).status||'pending')],
+    ['Brier calibration CV',num((tr.calibration||{}).raw_brier)+' → '+num((tr.calibration||{}).calibrated_brier)],
+    ['ECE calibration CV',num((tr.calibration||{}).raw_ece)+' → '+num((tr.calibration||{}).calibrated_ece)],
+    ['Forward · candidat vs Champion',((tr.forward_test_comparison||{}).available
+      ? 'Rendement '+pctTraining((((tr.forward_test_comparison||{}).candidate||{}).average_return))+' / '+pctTraining((((tr.forward_test_comparison||{}).champion||{}).average_return))
+        +' · PF '+num((((tr.forward_test_comparison||{}).candidate||{}).profit_factor))+' / '+num((((tr.forward_test_comparison||{}).champion||{}).profit_factor))
+        +' · AUC '+num((((tr.forward_test_comparison||{}).candidate||{}).auc))+' / '+num((((tr.forward_test_comparison||{}).champion||{}).auc))
+      : 'Comparaison indisponible') ],
+    ['Décision Forward Test',((tr.forward_test_comparison||{}).acceptance_decision||{}).passed?'VALIDÉ':'REFUSÉ'],
+    ['Règle Forward Test','AUC > 0.52 · PF > 1.05 · rendement net > 0 · au moins 10 trades'],
+    ['Trades Test',safe(test.trades??0)],
+    ['Rendement moyen Test',pctTraining(test.average_return)],
+    ['Profit Factor Test',num(test.profit_factor)],
+    ['Win rate Test',pctTraining(test.win_rate)],
+    ['Poids GBM dans ENS',pctTraining(tr.ensemble_gbm_weight)],
+    ['Rendement moyen Tune',pctTraining(tune.average_return)],
+    ['Décision de validation',safe(tr.decision||tr.reason||'En attente')]
+  ]:[['Données disponibles',safe(h.closed_learning_samples??0)+' signaux clôturés au total · '+safe((tr.data_quality||{}).valid_samples??0)+' compatibles avec le schéma courant'],['État',safe(tr.reason_detail||tr.reason||'En attente de la première tentative de formation.')]];
+  $('trainingReport').innerHTML='<div class="item"><strong>Configuration technique du modèle</strong>'+modelRows.map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('')+'</div><div class="item" style="margin-top:10px"><strong>Résultats et validation</strong>'+performanceRows.map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('')+'</div>';
+  const decisionPolicy=(d.ai_intelligence||{}).decision_policy||{};
+  const policyRows=[
+    ['نماذج اختيار الاستراتيجية',safe(decisionPolicy.strategy_heads??0)],
+    ['كل الإشارات المغلقة المحمّلة',safe(decisionPolicy.input_samples??0)],
+    ['إشارات متوافقة مع الخصائص الحالية',safe(decisionPolicy.trained_samples??0)],
+    ['سجلات مكررة تم تجاوزها',safe(decisionPolicy.duplicate_samples??0)],
+    ['سجلات بإصدار خصائص قديم',safe(decisionPolicy.schema_incompatible_samples??0)],
+    ['échantillons تعلم مستويات الدخول وSL/TP',safe(decisionPolicy.level_model_samples??0)],
+    ['Validation hors échantillon du modèle de timing d’entrée',decisionPolicy.entry_timing_validation?.validated?'Validated · '+safe(decisionPolicy.entry_timing_validation.samples??0)+' عينات':'Pas encore validé · '+safe(decisionPolicy.entry_timing_validation?.status||'بيانات غير كافية')],
+    ['حالة التعلم',decisionPolicy.status==='supervised'?'تعلم إشرافي متاح':'يجمع بيانات الإشارات المغلقة'],
+    ['آخر تدريب',decisionPolicy.trained_at?date(decisionPolicy.trained_at):'لم يبدأ بعد']
+  ];
+  $('trainingReport').innerHTML+='<div class="item" style="margin-top:10px"><strong>تعلم الاستراتيجية وخطة الإشارة</strong>'+policyRows.map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('')+'</div>';
+  const adaptive=(e.adaptive_learning||{});
+  const adaptiveRows=(adaptive.cohort_results||[]).slice(0,12).map(c=>{
+    const recent=c.recent||{};
+    return '<div class="metric-row"><span class="muted">'+safe(c.strategy)+' · '+safe(c.timeframe)+' · '+safe(c.market_regime)+'</span><strong>'+safe(c.status)+' · ×'+fmt(c.advisory_weight,2)+' · '+fmt((recent.average_return||0)*100,2)+'%</strong></div>';
+  }).join('');
+  $('trainingReport').innerHTML+='<div class="item" style="margin-top:10px"><strong>التعلم التكيفي ومراقبة تراجع الاستراتيجيات</strong>'+
+    '<div class="metric-row"><span class="muted">الحالة</span><strong>'+safe(adaptive.status||'insufficient_history')+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">كل الإشارات المغلقة المستلمة</span><strong>'+safe(adaptive.input_samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">عينات صالحة وفريدة</span><strong>'+safe(adaptive.valid_unique_samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">مكررات تم تجاوزها</span><strong>'+safe(adaptive.duplicate_samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">سجلات غير صالحة</span><strong>'+safe(adaptive.invalid_samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">المجموعات المراقبة</span><strong>'+safe(adaptive.cohorts??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">مجموعات متراجعة</span><strong>'+safe(adaptive.degraded_cohorts??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">مجموعات متحسنة</span><strong>'+safe(adaptive.improved_cohorts??0)+'</strong></div>'+
+    (adaptiveRows||'<small>تحتاج كل مجموعة استراتيجية إلى 30 عينة سابقة و20 عينة حديثة على الأقل.</small>')+
+    '<small>الأوزان المقترحة استشارية فقط؛ لا تمنع الإشارات ولا تتجاوز قرار Champion.</small></div>';
+  const discovery=(e.pattern_discovery||{});
+  const discovered=[...(discovery.winning_patterns||[]),...(discovery.loss_patterns||[])].slice(0,12);
+  const patternHtml=discovered.map(p=>{
+    const condition=(p.condition||[]).map(c=>safe(c.feature)+' '+safe(c.bin)).join(' + ');
+    return '<div class="metric-row"><span class="muted">'+(p.type==='winning'?'نمط داعم':'نمط خطر')+' · '+condition+'</span><strong>'+fmt((p.average_return||0)*100,2)+'% · '+safe(p.samples)+' عينة</strong></div>';
+  }).join('');
+  $('trainingReport').innerHTML+='<div class="item" style="margin-top:10px"><strong>اكتشاف الأنماط العميقة</strong>'+
+    '<div class="metric-row"><span class="muted">الحالة</span><strong>'+safe(discovery.status||'insufficient_history')+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">الإشارات المغلقة في المصدر</span><strong>'+safe(discovery.source_samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">العينات المتوافقة مع مخطط الخصائص</span><strong>'+safe(discovery.schema_migration_compatible_samples??discovery.samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">العينات غير المتوافقة</span><strong>'+safe(discovery.schema_migration_incompatible_samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">الخصائص المفحوصة</span><strong>'+safe(discovery.features_examined??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">التركيبات المختبرة</span><strong>'+safe(discovery.candidate_patterns??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">الأنماط المجتازة للاختبار</span><strong>'+safe((discovery.validated_patterns||[]).length)+'</strong></div>'+
+    (patternHtml||'<small>تحتاج المنظومة إلى عينات مغلقة أكثر لاكتشاف أنماط ثابتة.</small>')+
+    '<small>اختبار زمني 60/20/20 مع فصل زمني؛ الأنماط تفسيرية ولا تمنع إصدار الإشارات.</small></div>';
+
+$('patternList').innerHTML=(e.patterns||[]).slice(-30).reverse().map(x=>'<div class="item"><strong>'+safe(typeof x==='string'?x:x.name||JSON.stringify(x))+'</strong><small>Motif observé par le moteur</small></div>').join('')||'<div class="empty">Aucun motif répertorié.</div>';
+$('mutationList').innerHTML=(e.mutation_candidates||[]).slice(0,30).map(x=>'<div class="item"><strong>'+safe(x.id||x.name||'Mutation candidate')+'</strong><small>'+safe(x.status||'À valider')+'</small></div>').join('')||'<div class="empty">Aucune mutation candidate.</div>';
+const modelHistory=(e.history||[]).slice(-12).reverse();
+$('modelHistory').innerHTML=modelHistory.map(x=>'<div class="item"><strong>'+safe(x.selected_model||'Modèle non sélectionné')+' · '+(x.accepted?'Champion accepté':'Candidat rejeté')+'</strong><small>'+date(x.trained_at)+' · '+safe(x.samples)+' échantillons · AUC '+fmt(x.auc,3)+' · PF '+fmt(x.profit_factor,2)+' · calibration '+safe(x.calibration_status||'—')+'</small></div>').join('')||'<div class="empty">L’historique sera alimenté après les prochains tournois de modèles.</div>';
+const geneticHistory=(e.mutation_history||[]).slice(-12).reverse();
+$('geneticHistory').innerHTML=geneticHistory.map(x=>'<div class="item"><strong>Génération '+safe(x.generation)+'</strong><small>'+safe(x.tested)+' testées · '+safe(x.validated)+' validées · '+safe(x.rejected)+' rejetées · '+safe(x.pending)+' en attente</small></div>').join('')||'<div class="empty">L’historique des générations apparaîtra après les prochains cycles.</div>';
+
+const rejectedArchive=(e.mutation_rejections||[]).slice(-30).reverse();
+$('geneticHistory').innerHTML+=(rejectedArchive.length?'<div class="item" style="margin-top:12px"><strong>Dernières mutations rejetées · raisons détaillées</strong>'+rejectedArchive.map(m=>'<div class="metric-row"><span>'+safe(m.id||'Mutation')+' · '+safe((m.walk_forward||{}).reason_code||'rejected')+'</span><strong>'+safe((m.walk_forward||{}).reason||'Motif non renseigné')+'</strong></div>').join('')+'</div>':'');
+const mutations=Array.isArray(e.mutation_candidates)?e.mutation_candidates.filter(m=>m&&typeof m==='object'):[];
+$('mutationBadge').textContent=mutations.length+' candidates';
+$('mutationTotal').textContent=mutations.length;
+$('mutationValidationStatus').textContent=mutations.filter(m=>m.status==='validated_candidate').length+' validées';
+const mutationValidation=((d.ai_intelligence||{}).genetic_evolution||{}).validation||d.ai_health?.mutation_validation||{};$('mutationValidationFoot').textContent=mutations.filter(m=>m.status==='pending_data').length+' en attente · '+mutations.filter(m=>m.status==='rejected').length+' rejetées · '+(mutationValidation.valid_unique_samples??0)+' / '+(mutationValidation.required_samples??150)+' échantillons valides · '+(mutationValidation.schema_incompatible_samples??0)+' anciens schémas exclus · '+(mutationValidation.duplicate_samples??0)+' doublons · '+(mutationValidation.invalid_samples??0)+' invalides';
+const rejectionSummary=d.ai_health?.mutation_rejection_summary||[],rejectionSummaryText=rejectionSummary.slice(0,5).map(x=>safe(x.code)+' : '+safe(x.count)).join(' · ');
+$('mutationValidationFoot').textContent+=' · Motifs de rejet les plus fréquents : '+(rejectionSummaryText||'en attente des résultats du lot');
+const ai=d.ai_intelligence||{},risk=ai.risk_monitor||{},drift=ai.model_drift||{},arena=ai.strategy_arena||{},diag=ai.model_diagnostics||{};
+const watchlist=ai.signal_quality_watchlist||[];
+$('qualityWatchlist').innerHTML=watchlist.length?'<div class="table-wrap"><table><thead><tr><th>Paire</th><th>TF</th><th>Champion brut</th><th>Seuil</th><th>Qualité marché /100</th><th>Multiplicateur qualité</th><th>Multiplicateur têtes</th><th>Score final</th><th>Rang Champion</th><th>Rang final</th><th>Top 10</th><th>Décision</th><th>Motifs du filtre</th></tr></thead><tbody>'+watchlist.slice(0,20).map(x=>'<tr><td><strong>'+safe(x.symbol)+'</strong></td><td>'+safe(x.timeframe)+'</td><td>'+pct(x.champion_probability)+'</td><td>'+pct(x.champion_threshold)+'</td><td>'+fmt(x.market_quality_score??x.quality?.quality_score,1)+'</td><td>'+fmt(x.market_quality_multiplier,3)+'×</td><td>'+fmt(x.validated_heads_multiplier,3)+'×</td><td><strong>'+pct(x.final_ranking_score??x.score)+'</strong></td><td>#'+safe(x.champion_probability_rank??'—')+'</td><td>#'+safe(x.final_score_rank??'—')+'</td><td>'+(x.top_10_selection_rank?'#'+safe(x.top_10_selection_rank):'—')+'</td><td><span class="pill">'+safe(x.entry_eligibility||x.decision||'—')+'</span></td><td>'+safe((x.quality?.gate_reasons||[]).join(', ')||((x.quality?.quality_flags||[]).join(', ')||'—'))+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Aucun flux de marché exploitable pour le moment.</div>';
+const regime=ai.market_regime||{};
+$('marketRegimeDetails').innerHTML=[['Régime',regime.regime||'unknown'],['Marché de référence',regime.benchmark||'—'],['Timeframe',regime.timeframe||'—'],['Tendance 20 bougies',pct(regime.trend_20)],['Volatilité 20 bougies',pct(regime.volatility_20)],['Marchés observés',regime.market_symbols??0]].map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('');
+const riskRows=[['État de performance',risk.performance_status||'pending'],['Alertes',((risk.warnings||[]).join(', '))||'Aucune'],['Signaux clôturés',risk.closed_samples??0],['Win rate',pct(risk.win_rate)],['Expectancy',pct(risk.expectancy)],['Profit Factor',fmt(risk.profit_factor,3)],['Drawdown maximum',pct(risk.max_drawdown)],['Pire série perdante',risk.max_consecutive_losses??'—'],['Meilleur rendement',pct(risk.best_return)],['Pire rendement',pct(risk.worst_return)],['Résultat du dernier jour UTC',pct(risk.daily_net_return)],['Pire journée UTC',pct(risk.worst_daily_return)],['Volatilité des rendements',pct(risk.return_volatility)]];
+$('riskKpis').innerHTML=[['Profit Factor',fmt(risk.profit_factor,2)],['Drawdown maximum',pct(risk.max_drawdown)],['Expectancy',pct(risk.expectancy)]].map(x=>'<div class="card"><div class="kpi-label">'+x[0]+'</div><div class="kpi-value">'+safe(x[1])+'</div><div class="kpi-foot">Signaux clôturés uniquement</div></div>').join('');
+$('riskDetails').innerHTML=riskRows.map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('')+'<small>'+safe((risk.limitations||[]).join(' · '))+'</small>';
+const rejectionRows=(diag.rejection_reasons||[]).map(x=>'<div class="rejection-reason"><strong>'+safe(x.code||'رفض')+'</strong><p dir="auto">'+safe(x.message||'')+'</p></div>').join('');
+const rejectionDetail=diag.accepted?'<div class="item"><strong class="good">تم اعتماد النموذج كـ Champion</strong></div>':'<div class="item"><strong class="bad">سبب عدم اعتماد النموذج</strong><small dir="auto">'+safe(diag.reason_detail||diag.reason||'لم يصل تقرير تدريب حديث بعد.')+'</small>'+(rejectionRows?'<div class="rejection-reasons">'+rejectionRows+'</div>':'<small>لا توجد تفاصيل إضافية في التقرير الحالي.</small>')+'</div>';
+$('aiLabDetails').innerHTML=rejectionDetail+[ ['Statut',diag.status||'pending'],['Modèle sélectionné',diag.selected_model||'—'],['Champion accepté',diag.accepted?'Oui':'Non'],['AUC Test',fmt((diag.test||{}).auc,3)],['Calibration',((diag.calibration||{}).status)||'pending'],['Brier Test',fmt((diag.test||{}).brier,3)],['Erreur de calibration ECE',fmt((diag.test||{}).expected_calibration_error,3)],['Échantillons valides',(diag.data_quality||{}).valid_samples??0],['Ordre des données',((diag.data_quality||{}).chronological_order)||'—'],['Purges Train / Tune',((diag.data_quality||{}).purged_train_samples??0)+' / '+((diag.data_quality||{}).purged_tune_samples??0)],['Empreinte du dataset',(diag.data_quality||{}).dataset_fingerprint||'—'],['Doublons ignorés',(diag.data_quality||{}).duplicate_signal_ids??0],['Échantillons exclus',JSON.stringify((diag.data_quality||{}).invalid_samples_by_reason||{})]].map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('');
+const outcome=ai.outcome_learning||{},outcomeRows=(outcome.validated_associations||[]).slice(0,12);
+$('aiLabDetails').innerHTML+='<div class="item" style="margin-top:14px"><strong>Apprentissage des gains et pertes · validation temporelle</strong><small>'+safe(outcome.status||'pending')+' · '+safe(outcome.valid_unique_samples??0)+' observations valides · découverte '+safe(outcome.discovery_samples??0)+' / validation ultérieure '+safe(outcome.holdout_samples??0)+'</small>'+(outcomeRows.length?'<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Association</th><th>Effet discovery</th><th>Effet holdout</th></tr></thead><tbody>'+outcomeRows.map(x=>'<tr><td><strong>'+safe(x.feature)+'</strong></td><td>'+safe(x.direction)+'</td><td>'+fmt(x.discovery_effect,2)+'</td><td>'+fmt(x.holdout_effect,2)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Aucune association stable confirmée sur la période de validation.</div>')+'<small>Analyse descriptive seulement : aucune causalité affirmée et aucun changement automatique des décisions Champion.</small></div>';
+const entryLearning=ai.entry_learning||{},entryLossRows=(entryLearning.cohorts||[]).filter(x=>x.status==='repeated_stop_loss_area').slice(0,20);
+  $('aiLabDetails').innerHTML+='<div class="item" style="margin-top:14px"><strong>Apprentissage des zones d’entrée et des pertes par actif / timeframe</strong>'+
+    '<div class="metric-row"><span class="muted">Signaux clôturés utilisés</span><strong>'+safe(entryLearning.valid_samples??0)+'</strong></div>'+
+    '<div class="metric-row"><span class="muted">Zones de stops répétés</span><strong>'+safe(entryLearning.repeated_stop_loss_areas??0)+'</strong></div>'+
+    (entryLossRows.length?'<div class="table-wrap"><table><thead><tr><th>Actif</th><th>TF</th><th>Zone d’entrée</th><th>Nombre de signaux</th><th>Stops touchés</th><th>Rendement net moyen</th><th>Ajustement d’entrée</th></tr></thead><tbody>'+entryLossRows.map(x=>'<tr><td><strong>'+safe(x.symbol)+'</strong></td><td>'+safe(x.timeframe)+'</td><td>'+safe(x.entry_region)+'</td><td>'+safe(x.samples)+'</td><td>'+pct(x.stop_loss_rate)+'</td><td>'+pct(x.average_net_return)+'</td><td>×'+fmt(x.pullback_multiplier,2)+' · ترتيب ×'+fmt(x.score_multiplier,2)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Historique insuffisant pour confirmer une zone de stops répétés. Il faut au moins 8 signaux clôturés par groupe.</div>')+
+    '<small>En cas de pertes répétées, le classement est réduit et la zone d’attente est élargie progressivement. Aucun actif n’est blacklisté et la décision du Champion reste prioritaire.</small></div>';
+  const driftTop=(drift.drifted_features||[]).map(x=>'<div class="item"><strong>'+safe(x.feature)+'</strong><small>Shift standardisé : '+fmt(x.standardized_shift,2)+'</small></div>').join('');
+const explain=(diag.explainability||{}),explainTop=(explain.top_features||[]).map(x=>'<div class="item"><strong>'+safe(x.feature)+'</strong><small>Perte AUC après permutation : '+fmt(x.mean_auc_drop,4)+'</small></div>').join('');
+$('aiLabDetails').innerHTML+='<div class="metric-row"><span class="muted">Explicabilité</span><strong>'+safe(explain.status||'pending')+'</strong></div><div class="list">'+(explainTop||'<div class="empty">Les explications seront disponibles après un test hors échantillon suffisant.</div>')+'</div>';
+$('driftDetails').innerHTML='<div class="metric-row"><span>État</span><strong class="'+(drift.status==='drift_detected'?'warn':'good')+'">'+safe(drift.status||'pending')+'</strong></div><div class="metric-row"><span>Dérive de performance</span><strong class="'+((drift.outcome_drift||{}).status==='performance_degraded'?'warn':'good')+'">'+safe((drift.outcome_drift||{}).status||'pending')+'</strong></div><div class="metric-row"><span>Variation standardisée du rendement</span><strong>'+fmt((drift.outcome_drift||{}).standardized_return_shift,2)+'</strong></div><div class="metric-row"><span>Fonctionnalités en dérive</span><strong>'+safe(drift.drifted_feature_count??0)+'</strong></div><div class="metric-row"><span>Fonctionnalités contrôlées</span><strong>'+safe(drift.features_checked??0)+'</strong></div><div class="metric-row"><span>Échantillons récents</span><strong>'+safe(drift.recent_samples??0)+'</strong></div><div class="list">'+(driftTop||'<div class="empty">Aucune dérive significative ou données insuffisantes.</div>')+'</div>';
+const portfolio=ai.portfolio_risk||{};
+$('riskDetails').innerHTML+='<div class="item" style="margin-top:12px"><strong>Concentration des signaux ouverts</strong><small>Proxy non pondéré — il ne représente pas le risque monétaire du portefeuille.</small>'+[['Signaux ouverts',portfolio.open_signals??0],['Symboles distincts',portfolio.distinct_symbols??0],['Maximum sur un symbole',portfolio.max_signals_on_one_symbol??0],['Somme des distances au stop',pct(portfolio.unweighted_stop_distance_sum_pct)]].map(x=>'<div class="metric-row"><span>'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('')+'<div class="metric-row"><span>Paires ouvertes corrélées</span><strong>'+safe((portfolio.highly_correlated_open_pairs||[]).length)+'</strong></div></div>';
+const correlations=(ai.market_correlations||{}).high_correlation_pairs||[];
+const allocation=portfolio.relative_allocation_advisory||[];
+$('riskDetails').innerHTML+='<div class="item" style="margin-top:12px"><strong>Répartition relative indicative</strong><small>Classement normalisé à 100 % selon score, volatilité, mémoire historique et corrélation. Ce n’est pas une taille de position en USDT.</small>'+(allocation.map(x=>'<div class="metric-row"><span>'+safe(x.symbol)+' · '+safe(x.timeframe)+'</span><strong>'+pct(x.relative_weight_pct/100)+'</strong></div>').join('')||'<div class="empty">Aucun signal ouvert.</div>')+'</div>';
+$('riskDetails').innerHTML+='<div class="item" style="margin-top:12px"><strong>Corrélations de marché · '+safe((ai.market_correlations||{}).timeframe||'1H')+'</strong><small>Contrôle informatif — aucune position n’est bloquée ou redimensionnée.</small>'+(correlations.map(x=>'<div class="metric-row"><span>'+safe(x.symbol_a)+' / '+safe(x.symbol_b)+'</span><strong>'+fmt(x.correlation,2)+'</strong></div>').join('')||'<div class="empty">Aucune paire à corrélation élevée détectée.</div>')+'</div>';
+const strategyRows=arena.strategies||[];
+$('strategyArenaDetails').innerHTML=arena.status==='awaiting_strategy_labels'?'<div class="empty">Les signaux historiques ne contiennent pas encore de champ stratégie fiable. Le classement reste désactivé afin de ne pas attribuer artificiellement des performances.</div>':strategyRows.length?'<div class="table-wrap"><table><thead><tr><th>Cohorte de motif</th><th>Trades</th><th>Win rate</th><th>Rendement moyen</th><th>Profit Factor</th></tr></thead><tbody>'+strategyRows.filter(x=>x&&typeof x==='object').map(x=>'<tr><td><strong>'+safe(x.strategy)+'</strong></td><td>'+safe(x.trades)+'</td><td>'+pct(x.win_rate)+'</td><td>'+pct(x.average_return)+'</td><td>'+fmt(x.profit_factor,2)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Aucune performance stratégique attribuée.</div>';
+const strategyLab=(ai.strategy_lab||{}),labRows=strategyLab.strategies||[];
+$('strategyArenaDetails').innerHTML+='<div class="item" style="margin-top:14px"><strong>Backtests indépendants · Walk-Forward</strong><small>Règles fixes long-only · entrée à la bougie suivante · TP 3 % / SL 1,5 % · trois fenêtres chronologiques. Candidats de recherche, aucune promotion automatique.</small>'+(labRows.length?'<div class="table-wrap"><table><thead><tr><th>Règle</th><th>État</th><th>Trades</th><th>Win rate</th><th>Rendement moyen</th><th>Profit Factor</th><th>Folds</th></tr></thead><tbody>'+labRows.filter(x=>x&&typeof x==='object').map(x=>'<tr><td><strong>'+safe(x.strategy)+'</strong></td><td>'+safe(x.status)+'</td><td>'+safe(x.trades)+'</td><td>'+pct(x.win_rate)+'</td><td>'+pct(x.average_return)+'</td><td>'+fmt(x.profit_factor,2)+'</td><td>'+safe((Array.isArray(x.folds)?x.folds:[]).filter(f=>f&&typeof f==='object').map(f=>f.trades??0).join(' / '))+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">En attente de données historiques suffisantes.</div>')+'<small>Univers : '+safe(strategyLab.universe_symbols??0)+' symboles · '+safe((strategyLab.timeframes||[]).join(', '))+'</small><small>'+safe((strategyLab.limitations||[]).join(' · '))+'</small></div>';
+const regimeRows=(ai.regime_performance||{}).regimes||[],timeframeRows=(ai.timeframe_performance||{}).timeframes||[];
+$('strategyArenaDetails').innerHTML+='<div class="item" style="margin-top:14px"><strong>Performance par régime de marché</strong>'+(regimeRows.length?'<div class="table-wrap"><table><thead><tr><th>Régime</th><th>Trades</th><th>Win rate</th><th>Rendement moyen</th><th>Profit Factor</th></tr></thead><tbody>'+regimeRows.map(x=>'<tr><td>'+safe(x.regime)+'</td><td>'+safe(x.trades)+'</td><td>'+pct(x.win_rate)+'</td><td>'+pct(x.average_return)+'</td><td>'+fmt(x.profit_factor,2)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Les performances par régime apparaîtront après la clôture de signaux étiquetés avec le régime à leur entrée.</div>')+'</div>';
+const attribution=ai.performance_attribution||{};
+function attributionTable(title,rows,key){
+ $('strategyArenaDetails').innerHTML+='<div class="item" style="margin-top:14px"><strong>'+title+'</strong>'+(rows&&rows.length?'<div class="table-wrap"><table><thead><tr><th>'+key+'</th><th>Trades</th><th>Win rate</th><th>Rendement moyen net</th><th>Rendement composé net</th><th>Profit Factor</th><th>Drawdown max.</th></tr></thead><tbody>'+rows.slice(0,30).map(x=>'<tr><td>'+safe(x[key])+'</td><td>'+safe(x.trades)+'</td><td>'+pct(x.win_rate)+'</td><td>'+pct(x.average_return)+'</td><td class="'+(Number(x.net_compounded_return)>=0?'good':'bad')+'">'+pct(x.net_compounded_return)+'</td><td>'+fmt(x.profit_factor,2)+'</td><td class="bad">'+pct(x.max_drawdown)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Données historiques insuffisantes pour cette ventilation.</div>')+'</div>';
+}
+attributionTable('Performance nette par actif',attribution.symbols,'symbol');
+attributionTable('Performance nette par stratégie',attribution.strategies,'strategy');
+attributionTable('Performance nette par timeframe',attribution.timeframes,'timeframe');
+attributionTable('Performance nette par régime de marché',attribution.regimes,'regime');
+$('strategyArenaDetails').innerHTML+='<div class="item" style="margin-top:14px"><strong>Performance par timeframe</strong>'+(timeframeRows.length?'<div class="table-wrap"><table><thead><tr><th>Timeframe</th><th>Trades</th><th>Win rate</th><th>Rendement moyen</th><th>Profit Factor</th></tr></thead><tbody>'+timeframeRows.map(x=>'<tr><td>'+safe(x.timeframe)+'</td><td>'+safe(x.trades)+'</td><td>'+pct(x.win_rate)+'</td><td>'+pct(x.average_return)+'</td><td>'+fmt(x.profit_factor,2)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Les résultats par timeframe apparaîtront avec les prochaines clôtures.</div>')+'</div>';
+const evolution=(h.genetic_evolution||{}).evolution_status||{};
+$('mutationValidationStatus').textContent=evolution.stagnation_phase||'balanced_search';
+const mutationDiag=((d.ai_intelligence||{}).genetic_evolution||{}).validation||d.ai_health?.mutation_validation||{};
+ $('mutationValidationFoot').textContent='Générations sans promotion : '+safe(evolution.consecutive_generations_without_promotion??0)+' · '+safe(mutationDiag.valid_unique_samples??0)+' échantillons valides · '+safe(mutationDiag.schema_incompatible_samples??0)+' schémas incompatibles · '+safe(mutationDiag.duplicate_samples??0)+' doublons · '+safe(mutationDiag.invalid_samples??0)+' invalides';
+$('geneticArchive').innerHTML=(e.mutation_archive||[]).slice(0,20).map(m=>{const w=m.walk_forward||{};return '<div class="item"><strong>'+safe(m.id||'Mutation validée')+'</strong><small>Génération '+safe(m.generation??'—')+' · AUC '+fmt(w.auc,3)+' · PF '+fmt(w.profit_factor,2)+' · Avg '+pct(w.average_return)+' · '+safe(m.promotion_status||'candidate')+'</small></div>';}).join('')||'<div class="empty">Aucun candidat n’a encore passé les trois folds Walk-Forward.</div>';
+const ga=evolution.architecture||{}, gaRows=[['Statut',ga.status||'not_started'],['Architecture',safe(ga.layers??50)+' couches × '+safe(ga.width??'—')+' neurones'],['Learning rate',ga.learning_rate??'—'],['Parent',safe(ga.parent_width??'—')+' neurones'],['Mutation des poids',ga.weight_mutation?.applied?'applied · '+safe(ga.weight_mutation.scale):'not applied'],['Dernier résultat',ga.reason||ga.selected_model||'—']];
+$('geneticArchitecture').innerHTML=gaRows.map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('')+'<small>Essais archivés : '+safe(evolution.architecture_archive?.length??0)+' · Le Champion précédent reste actif si le candidat échoue.</small>';
+const promotedMutations=(evolution.promoted_mutation_features||[]).length, promotedPatterns=(evolution.pattern_feature_archive||[]).filter(x=>x.status==='active').length;
+$('geneticPatterns').innerHTML=[['Features de motifs de bougies',13],['Mutations intégrées',promotedMutations],['Motifs statistiques intégrés',promotedPatterns],['Règle','Validation hors échantillon avant promotion']].map(x=>'<div class="metric-row"><span class="muted">'+x[0]+'</span><strong>'+safe(x[1])+'</strong></div>').join('');
+$('geneticMutationTable').innerHTML=mutations.length?'<table><thead><tr><th>#</th><th>ID</th><th>Combinaison</th><th>Fenêtre</th><th>Transformation</th><th>Origine</th><th>Statut</th><th>Motif</th><th>Walk-Forward</th></tr></thead><tbody>'+mutations.map((m,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+safe(m.id||'—')+'</strong></td><td>'+safe(m.base||'—')+' <span class="warn">'+safe(m.operation||'—')+'</span> '+safe(m.other||'—')+'</td><td>'+safe(m.window??'—')+'</td><td>'+safe(m.transform||'raw')+'</td><td>'+safe(m.origin||'—')+'</td><td class="'+(m.status==='validated_candidate'?'good':m.status==='rejected'?'bad':'warn')+'">'+safe(m.status||'candidate')+'</td><td>'+safe((m.walk_forward||{}).reason||((m.walk_forward||{}).reason_code||'—'))+'</td><td>'+safe((m.walk_forward||{}).status||'pending')+' · N '+safe((m.walk_forward||{}).trades??0)+' · Avg '+pct((m.walk_forward||{}).average_return)+' · PF '+fmt((m.walk_forward||{}).profit_factor,2)+' · AUC '+fmt((m.walk_forward||{}).auc,3)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">Aucune mutation génétique disponible dans le dernier JSON.</div>';
+const no=d.news_overview||{},newsTotal=Number(no.total||0),sentimentIndex=Number(no.sentiment_index??50);$('newsTotal').textContent=newsTotal;$('newsSentimentIndex').textContent=newsTotal?sentimentIndex.toFixed(1)+'/100':'—';$('newsSentimentIndex').className='kpi-value '+(sentimentIndex>55?'good':sentimentIndex<45?'bad':'warn');$('newsPositive').textContent=Number(no.positive||0);$('newsNegative').textContent=Number(no.negative||0);$('newsPositivePct').textContent=(Number(no.positive_pct||0)*100).toFixed(1)+'% du flux';$('newsNegativePct').textContent=(Number(no.negative_pct||0)*100).toFixed(1)+'% du flux';$('newsPositiveDetail').textContent=Number(no.positive||0)+' · '+(Number(no.positive_pct||0)*100).toFixed(1)+'%';$('newsNeutralDetail').textContent=Number(no.neutral||0)+' · '+(Number(no.neutral_pct||0)*100).toFixed(1)+'%';$('newsNegativeDetail').textContent=Number(no.negative||0)+' · '+(Number(no.negative_pct||0)*100).toFixed(1)+'%';$('newsPositiveBar').style.width=(Number(no.positive_pct||0)*100)+'%';$('newsNeutralBar').style.width=(Number(no.neutral_pct||0)*100)+'%';$('newsNegativeBar').style.width=(Number(no.negative_pct||0)*100)+'%';$('newsHighImpact').textContent=Number(no.high_impact||0);$('newsMediumImpact').textContent=Number(no.medium_impact||0);$('newsTopSources').innerHTML=(no.top_sources||[]).map(x=>'<div class="item"><strong>'+safe(x.name)+'</strong><small>'+Number(x.count||0)+' articles</small></div>').join('')||'<div class="empty">Aucune donnée de source disponible.</div>';$('newsList').innerHTML=(d.news||[]).slice(0,20).map(x=>'<div class="item"><strong><a href="'+safeUrl(x.url||'#')+'" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none">'+safe(x.title||x.headline)+'</a></strong><small>'+safe(x.source||'Actualité')+' · '+date(x.published_at)+' · <span class="'+(x.sentiment==='positive'?'good':x.sentiment==='negative'?'bad':'muted')+'">'+safe(x.sentiment||'neutral')+'</span> · '+safe(x.impact||'low')+'</small><p>'+safe(x.summary||x.description||'')+'</p></div>').join('')||'<div class="empty">Aucune actualité publiée dans les dernières 24 heures ou flux temporairement indisponibles.</div>';ECON_EVENTS=(d.upcoming_economic_events||[]).filter(x=>{const t=Date.parse(x.event_at||'');return Number.isFinite(t)&&t>Date.now()&&t<=Date.now()+86400000;});renderEconomicCountdown();const ns=d.news_stats||{};$('newsStatus').textContent='Actualités disponibles : '+(ns.news_count_24h??(d.news||[]).length)+' · Sources répondantes : '+(ns.news_sources_successful??ns.successful_sources??0)+' / '+(ns.configured_sources??100)+' · Collecte : '+date(ns.fetched_at);$('economicStatus').textContent='Calendrier : Forex Factory · '+ECON_EVENTS.length+' événement(s) à venir · heure tunisienne (Africa/Tunis) · actualisé à chaque cycle du scanner.';
+$('futureList').innerHTML=(d.future_developments||[]).map(x=>'<div class="item"><strong>'+safe(x.title)+'</strong><small>'+safe(x.status||'Planifié')+'</small></div>').join('')||'<div class="empty">La feuille de route sera publiée ici.</div>';
+}
+
+const CRYPTO_TICKER_ASSETS=[
+ {symbol:'BTC',instId:'BTC-USDT'},{symbol:'ETH',instId:'ETH-USDT'},
+ {symbol:'SOL',instId:'SOL-USDT'},{symbol:'XRP',instId:'XRP-USDT'},
+ {symbol:'TRX',instId:'TRX-USDT'},{symbol:'OKB',instId:'OKB-USDT'},
+ {symbol:'BNB',instId:'BNB-USDT'}
+];
+function cryptoTickerPrice(value){
+ const n=Number(value);if(!Number.isFinite(n))return '—';
+ return new Intl.NumberFormat('en-US',{maximumFractionDigits:n>=1000?2:n>=1?4:6}).format(n);
+}
+function cryptoTickerItem(asset,row){
+ const last=Number(row.last),open=Number(row.open24h);
+ const change=Number.isFinite(last)&&Number.isFinite(open)&&open>0?(last-open)/open*100:null;
+ const cls=change===null?'':change>=0?'up':'down';
+ const sign=change!==null&&change>0?'+':'';
+ return '<div class="crypto-ticker-item"><span class="crypto-ticker-symbol">'+asset.symbol+'</span><span class="crypto-ticker-price">'+cryptoTickerPrice(row.last)+'</span><span class="crypto-ticker-change '+cls+'">'+(change===null?'—':sign+change.toFixed(2)+'%')+'</span></div>';
+}
+async function refreshCryptoTicker(){
+ const status=document.getElementById('cryptoTickerStatus');
+ const primary=document.getElementById('cryptoTickerPrimary');
+ const clone=document.getElementById('cryptoTickerClone');
+ if(!status||!primary||!clone)return;
+ try{
+  const response=await fetch('https://www.okx.com/api/v5/market/tickers?instType=SPOT',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  if(payload.code!=='0'||!Array.isArray(payload.data))throw new Error(payload.msg||'Réponse OKX invalide');
+  const byId=new Map(payload.data.map(row=>[row.instId,row]));
+  const items=CRYPTO_TICKER_ASSETS.filter(asset=>byId.has(asset.instId)).map(asset=>cryptoTickerItem(asset,byId.get(asset.instId)));
+  if(!items.length)throw new Error('Paires USDT indisponibles');
+  primary.innerHTML=items.join('');clone.innerHTML=items.join('');
+  status.textContent='OKX · '+new Date().toLocaleTimeString('fr-FR',{timeZone:'Africa/Tunis',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  status.classList.remove('error');
+ }catch(error){
+  status.textContent='Flux indisponible';status.classList.add('error');
+  console.warn('AICRYPTO_TICKER_ERROR',error);
+ }
+}
+
+
+function renderNewSections(d){
+ const ai=d.ai_intelligence||{},health=d.ai_health||{},diag=health.model_training||{},risk=ai.risk_monitor||{},portfolio=ai.portfolio_risk||{},watch=ai.signal_quality_watchlist||[],perf=ai.performance_attribution||{},regime=ai.market_regime||{},lab=ai.strategy_lab||{},champ=health.champion||{},training=health.training_status||{},db=d.database||{};
+ const esc=safe, metric=(label,value,sub='')=>'<div class="new-section-row"><div><strong>'+esc(label)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div><div class="value">'+esc(value??'—')+'</div></div>';
+ const list=(rows,empty)=>rows.length?'<div class="new-section-list">'+rows.join('')+'</div>':'<div class="empty">'+empty+'</div>';
+ const panel=(id,rows,empty)=>{const el=$(id);if(el)el.innerHTML=list(rows,empty);};
+ const tableRows=(arr,labelKey,metricKey,formatter)=>arr.slice(0,18).map(x=>metric(x[labelKey]||'—',formatter?formatter(x[metricKey]):(x[metricKey]??'—'),'Échantillon : '+(x.trades??'—')+' trades'));
+ const symbols=(perf.symbols||[]).slice().sort((a,b)=>(Number(b.trades)||0)-(Number(a.trades)||0));
+ panel('marketMapPanel',[
+  metric('Univers analysé',health.model_training?.data_quality?.market_generalization?.distinct_symbols??symbols.length,'Actifs présents dans les données historiques'),
+  metric('Régime détecté',regime.regime||'Non disponible',regime.benchmark||'Benchmark non renseigné'),
+  metric('Timeframes',((d.overview||{}).timeframes||[]).join(' · ')||'—'),
+  metric('Symboles suivis',health.model_training?.data_quality?.market_generalization?.distinct_symbols??'—')
+ ],'Aucune donnée de marché disponible.');
+ panel('marketMapPanelDetails',tableRows(symbols.slice(0,12),'symbol','average_return',v=>pct(v)),'Pas encore de performance par actif.');
+ panel('liquidityPanel',[
+  metric('Signaux en attente',d.pending_entry_signals?.length||0,'Ordres papier en attente de déclenchement'),
+  metric('Signaux ouverts',d.open_signals?.length||0,'Suivi des signaux déjà déclenchés'),
+  metric('Qualité observée',watch.length,'Candidats évalués par le moteur'),
+  metric('Régime du marché',regime.regime||'—',regime.timeframe||'—')
+ ],'Données de surveillance indisponibles.');
+ const liquidityRows=(d.open_signals||[]).slice(0,10).map(x=>metric((x.symbol||'—')+' · '+(x.timeframe||'—'),'Entrée '+(x.entry??'—'),'Zone '+(x.entry_zone_low??'—')+' – '+(x.entry_zone_high??'—')));
+ panel('liquidityPanelDetails',liquidityRows,'Aucun signal ouvert. Le carnet d’ordres et les heatmaps de liquidité ne sont pas fournis par le JSON.');
+ panel('opportunitiesPanel',[
+  metric('Candidats évalués',watch.length),
+  metric('Sélectionnés ce cycle',ai.pre_champion_signal_selection?.selected_this_cycle??'—'),
+  metric('Limite par cycle',ai.pre_champion_signal_selection?.limit_per_cycle??'—'),
+  metric('Champion requis',ai.pre_champion_signal_selection?.champion_required===true?'Oui':'Non renseigné')
+ ],'Aucun classement disponible.');
+ panel('opportunitiesPanelDetails',watch.slice().sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0)).slice(0,15).map(x=>metric((x.symbol||'—')+' · '+(x.timeframe||'—'),fmt(x.score,3),(x.decision||'—')+' · '+(x.decision_source||'—'))),'Aucune opportunité classée.');
+ panel('modelLabPanel',[
+  metric('Champion',champ.active?'Actif':'Inactif',champ.selected_model||'Modèle non précisé'),
+  metric('Modèle candidat',diag.selected_model||'—',diag.accepted?'Accepté':'Non adopté'),
+  metric('Échantillons apprentissage',diag.samples??health.closed_learning_samples??0),
+  metric('État entraînement',training.status||'—',training.reason||'')
+ ],'Diagnostics des modèles indisponibles.');
+ const test=diag.test||{}, auc=diag.auc||{};
+ panel('modelLabPanelDetails',[
+  metric('AUC test',fmt(test.auc??auc[diag.selected_model]??diag.gate_auc,3)),
+  metric('Brier',fmt(test.brier,3)),
+  metric('ECE',fmt(test.expected_calibration_error,3)),
+  metric('Profit Factor',fmt(test.profit_factor,2)),
+  metric('Rendement moyen',pct(test.average_return)),
+  metric('Trades test',test.trades??'—')
+ ],'Pas de rapport de validation disponible.');
+ panel('riskCenterPanel',[
+  metric('Signaux ouverts',portfolio.open_signals??d.open_signals?.length??0),
+  metric('Actifs distincts',portfolio.distinct_symbols??'—'),
+  metric('État du risque',risk.performance_status||risk.status||'—'),
+  metric('Win rate',pct(risk.win_rate)),
+  metric('Profit Factor',fmt(risk.profit_factor,2)),
+  metric('Drawdown maximal',pct(risk.max_drawdown))
+ ],'Mesures de risque indisponibles.');
+ panel('riskCenterPanelDetails',(risk.warnings||[]).slice(0,8).map((x,i)=>metric('Alerte '+(i+1),x)),'Aucune alerte publiée.');
+ const strategies=lab.strategies||[];
+ panel('simulatorPanel',[
+  metric('Statut du laboratoire',lab.status||'—'),
+  metric('Univers',lab.universe_symbols??'—','Symboles'),
+  metric('Timeframes',(lab.timeframes||[]).join(' · ')||'—'),
+  metric('Horizon',lab.horizon_bars??'—','Bougies')
+ ],'Résultats de simulation indisponibles.');
+ panel('simulatorPanelDetails',strategies.slice(0,12).map(x=>metric(x.strategy||'Stratégie',x.status||'—','Trades '+(x.trades??0)+' · WR '+pct(x.win_rate)+' · PF '+fmt(x.profit_factor,2))), 'Aucun backtest disponible.');
+ panel('operationsPanel',[
+  metric('Cycles exécutés',d.overview?.cycles??'—'),
+  metric('Dernier cycle',date(health.last_cycle_utc||d.overview?.last_cycle_utc)),
+  metric('Erreurs API',health.api_errors??d.overview?.api_errors??0),
+  metric('Sources actualités',health.news_sources_successful??'—','Répondantes'),
+  metric('Flux économiques',health.economic_events_24h??'—','Événements sur 24 h'),
+  metric('Base de données',db.status||db.mode||'—')
+ ],'État des opérations indisponible.');
+ panel('operationsPanelDetails',[
+  metric('Données générées',date(d.generated_at)),
+  metric('Signaux totaux',d.overview?.signals_total??'—'),
+  metric('Signaux clôturés',d.overview?.signals_closed??'—'),
+  metric('Features actives',health.active_features??'—'),
+  metric('Taille du registre',health.feature_registry_size??'—'),
+  metric('Mutations candidates',health.mutation_candidates??'—')
+ ],'Aucun détail opérationnel disponible.');
+}
+
+async function load(){
+ let payload=null;
+ try{
+  // Read only the live repository file. Never fall back to a potentially stale
+  // GitHub Pages copy: if this request fails, show an explicit source error.
+  const candidates=[
+   'https://raw.githubusercontent.com/zbenslimen991-alt/Zied-backtest/main/dashboard/data.json'
+  ];
+  let lastFetchError=null;
+  for(const base of candidates){
+   try{
+    const url=base+(base.includes('?')?'&':'?')+'v='+Date.now();
+    const response=await fetch(url,{cache:'no-store'});
+    if(!response.ok)throw new Error('HTTP '+response.status+' — '+base);
+    payload=await response.json();
+    if(!payload||typeof payload!=='object'||!payload.overview)throw new Error('JSON invalide — '+base);
+    break;
+   }catch(error){lastFetchError=error;}
+  }
+  if(!payload)throw new Error('FETCH: '+String(lastFetchError?.message||lastFetchError||'échec inconnu'));
+ }catch(error){
+  $('connection').textContent='Source directe docs/data.json indisponible : '+String(error.message||error).slice(0,120);
+  if(!DATA){
+   $('openTable').innerHTML='<div class="empty">Échec du chargement des données : '+safe(error.message||error)+'</div>';
+   $('geneticMutationTable').innerHTML='<div class="empty">Échec du chargement des mutations : '+safe(error.message||error)+'</div>';
+  }
+  return;
+ }
+ try{
+  render(payload);
+  renderNewSections(payload);
+  updateDataFreshness();
+  $('connection').textContent='JSON synchronisé';
+  if(document.querySelector('.nav.active'))showTab(document.querySelector('.nav.active').dataset.tab);
+ }catch(error){
+  console.error('AICRYPTO_RENDER_ERROR',error);
+  $('connection').textContent='JSON reçu — erreur affichage : '+String(error.message||error).slice(0,140);
+  const detail=safe(error.stack||error.message||error);
+  $('openTable').innerHTML='<div class="empty">Les données JSON sont chargées, mais le rendu du tableau a échoué.<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+detail+'</pre></div>';
+  $('geneticMutationTable').innerHTML='<div class="empty">Erreur JavaScript pendant le rendu. Consultez le détail affiché dans le tableau principal.</div>';
+ }
+}
+function showTab(tab,addHistory=true){
+ const target=document.getElementById(tab);
+ if(!target||!target.classList.contains('section'))return false;
+ document.querySelectorAll('main .section').forEach(section=>{
+  const active=section===target;
+  section.classList.toggle('active',active);
+  section.style.display=active?'block':'none';
+  section.setAttribute('aria-hidden',active?'false':'true');
+ });
+ document.querySelectorAll('.nav[data-tab]').forEach(button=>{
+  const active=button.dataset.tab===tab;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-selected',active?'true':'false');
+  button.setAttribute('aria-current',active?'page':'false');
+ });
+ document.querySelectorAll('.nav-group').forEach(group=>{const contains=!!group.querySelector('.nav[data-tab="'+tab+'"]');if(contains){group.classList.add('expanded');const toggle=group.querySelector('.nav-group-toggle'),items=group.querySelector('.nav-group-items');if(toggle)toggle.setAttribute('aria-expanded','true');if(items)items.hidden=false;}});
+ if(location.hash!=='#'+tab){
+  const nextUrl=new URL(location.href);nextUrl.hash=tab;
+  if(addHistory)history.pushState({tab},'',nextUrl);
+  else history.replaceState({tab},'',nextUrl);
+ }
+ return true;
+}
+const menuToggle=$('menuToggle'),menuOverlay=$('menuOverlay');
+function closeMenu(){document.body.classList.remove('menu-open');if(menuToggle)menuToggle.setAttribute('aria-expanded','false');}
+if(menuToggle)menuToggle.addEventListener('click',()=>{const open=!document.body.classList.contains('menu-open');document.body.classList.toggle('menu-open',open);menuToggle.setAttribute('aria-expanded',open?'true':'false');});
+if(menuOverlay)menuOverlay.addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+const sideNavigation=document.querySelector('.side');
+if(sideNavigation){
+ sideNavigation.addEventListener('click',function(event){
+  const button=event.target.closest('.nav[data-tab]');
+  if(!button||!sideNavigation.contains(button))return;
+  event.preventDefault();
+  event.stopPropagation();
+  showTab(button.dataset.tab);closeMenu();
+ });
+}
+window.addEventListener('popstate',()=>{
+ if(document.body.classList.contains('menu-open'))closeMenu();
+ showTab(location.hash.slice(1)||'overview',false);
+});
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1),false));
+showTab(location.hash.slice(1)||document.querySelector('.nav.active')?.dataset.tab||'overview',false);
+$('refresh').addEventListener('click',load);$('performanceRange').addEventListener('change',()=>{if(DATA)renderCharts(DATA.closed_performance||DATA.closed_signals||[])});$('closedSearch').addEventListener('input',e=>{if(!DATA)return;const q=e.target.value.toLowerCase();$('closedTable').innerHTML=table(visibleClosedSignals().filter(x=>(x.symbol||'').toLowerCase().includes(q)),true)});
+refreshCryptoTicker();setInterval(refreshCryptoTicker,10000);
+load();setInterval(load,600000);setInterval(updateDataFreshness,30000);setInterval(renderEconomicCountdown,1000);
+</script></body></html>
