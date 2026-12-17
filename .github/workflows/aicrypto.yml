@@ -1,8 +1,11 @@
 name: Aicrypto Scanner (external state)
 
 on:
-  # Start the first run on schedule or manually. Each successful run then
-  # queues the next run immediately through workflow_run.
+  # Run once after scanner workflow changes, then chain every successful cycle.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/aicrypto.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
