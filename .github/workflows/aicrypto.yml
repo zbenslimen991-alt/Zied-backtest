@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 250
     steps:
-      - name: Checkout Zied-backtest (canonical state repository)
+      - name: Checkout Zied-backtest (code and dashboard only)
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -37,23 +37,33 @@ jobs:
             docs
           sparse-checkout-cone-mode: true
 
-      - name: Bootstrap or restore canonical state
+      - name: Restore canonical state from release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          TAG="aicrypto-state"
           mkdir -p source/state
-          if [ -f state/runtime.json ]; then
-            echo "Restoring existing canonical state from this repository."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/state-assets"
+            gh release download "$TAG" --pattern 'state__*' --dir "$RUNNER_TEMP/state-assets"
+            shopt -s nullglob
+            assets=("$RUNNER_TEMP"/state-assets/state__*)
+            if [ "${#assets[@]}" -eq 0 ]; then
+              echo "::error::State release exists but contains no state assets."
+              exit 1
+            fi
+            for asset in "${assets[@]}"; do
+              name="${asset##*/}"
+              cp "$asset" "source/state/${name#state__}"
+            done
+            echo "Restored canonical state from stable release assets."
+          elif [ -f state/runtime.json ] && compgen -G 'state/aicrypto*.sqlite' >/dev/null; then
+            echo "Migrating the existing Git-tracked state into release assets."
             cp -a state/. source/state/
           else
-            echo "First migration: importing the existing state from Aicrypto/main."
-            SEED="$RUNNER_TEMP/aicrypto-state-seed"
-            git clone --depth=1 --filter=blob:none --sparse https://github.com/zbenslimen991-alt/Aicrypto.git "$SEED"
-            git -C "$SEED" sparse-checkout set state
-            test -f "$SEED/state/runtime.json"
-            compgen -G "$SEED/state/aicrypto*.sqlite" >/dev/null
-            mkdir -p state
-            cp -a "$SEED/state/." state/
-            cp -a state/. source/state/
+            echo "::error::No canonical release state or complete migration seed found."
+            exit 1
           fi
           compgen -G 'source/state/aicrypto*.sqlite' >/dev/null
           test -f source/state/runtime.json
@@ -78,20 +88,58 @@ jobs:
         working-directory: source
         run: python -m aicrypto
 
-      - name: Persist updated state in Zied-backtest
+      - name: Persist only changed state assets (no growing Git history)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          TAG="aicrypto-state"
           mkdir -p state dashboard
           rsync -a --delete source/state/ state/
           if [ -f source/docs/data.json ]; then
             cp source/docs/data.json dashboard/data.json
           fi
+
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Aicrypto canonical state" --notes "Canonical mutable runtime state for Aicrypto. State files are maintained as individual release assets; this release is not a backup history."
+          fi
+
+          shopt -s nullglob
+          for file in state/*; do
+            [ -f "$file" ] || continue
+            base="${file##*/}"
+            stable_name="state__${base}"
+            local_digest="sha256:$(sha256sum "$file" | awk '{print $1}')"
+            assets_json="$(gh release view "$TAG" --json assets)"
+            remote_digest="$(printf '%s' "$assets_json" | jq -r --arg n "$stable_name" '.assets[] | select(.name == $n) | .digest // empty' | head -n 1)"
+            if [ "$remote_digest" = "$local_digest" ]; then
+              echo "Unchanged state asset: $base"
+              continue
+            fi
+
+            temp_name="upload__${base}__${GITHUB_RUN_ID}"
+            echo "Publishing changed state asset: $base"
+            gh release upload "$TAG" "$file#${temp_name}" --clobber
+            assets_json="$(gh release view "$TAG" --json assets)"
+            new_id="$(printf '%s' "$assets_json" | jq -r --arg n "$temp_name" '.assets[] | select(.name == $n) | .id' | head -n 1)"
+            old_id="$(printf '%s' "$assets_json" | jq -r --arg n "$stable_name" '.assets[] | select(.name == $n) | .id' | head -n 1)"
+
+            if [ -n "$old_id" ]; then
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${old_id}"
+            fi
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/assets/${new_id}" -f name="$stable_name"
+          done
+
+          # The release assets are now the canonical state. Remove only the
+          # tracked copies from the current Git tree; prior commits remain intact.
+          git rm -r --cached --ignore-unmatch state/ || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A state/ dashboard/
-          if git diff --cached --quiet; then
-            echo "No state changes to publish."
-          else
-            git commit -m "chore: persist Aicrypto runtime state"
+          git add -A dashboard/
+          git add -u state/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: move mutable state out of Git history"
             git push origin HEAD:main
+          else
+            echo "No dashboard or tracked-state tree changes to publish."
           fi
