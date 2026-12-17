@@ -1,0 +1,96 @@
+name: Aicrypto Scanner (external state)
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aicrypto-external-state
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 250
+    steps:
+      - name: Checkout Zied-backtest (canonical state repository)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Checkout Aicrypto source without its bulky state
+        uses: actions/checkout@v4
+        with:
+          repository: zbenslimen991-alt/Aicrypto
+          ref: main
+          path: source
+          fetch-depth: 1
+          sparse-checkout: |
+            aicrypto
+            config.py
+            requirements.txt
+            tests
+          sparse-checkout-cone-mode: true
+
+      - name: Bootstrap or restore canonical state
+        run: |
+          set -euo pipefail
+          mkdir -p source/state
+          if [ -f state/runtime.json ]; then
+            echo "Restoring existing canonical state from this repository."
+            cp -a state/. source/state/
+          else
+            echo "First migration: importing the existing state from Aicrypto/main."
+            SEED="$RUNNER_TEMP/aicrypto-state-seed"
+            git clone --depth=1 --filter=blob:none --sparse https://github.com/zbenslimen991-alt/Aicrypto.git "$SEED"
+            git -C "$SEED" sparse-checkout set state
+            test -f "$SEED/state/runtime.json"
+            compgen -G "$SEED/state/aicrypto*.sqlite" >/dev/null
+            mkdir -p state
+            cp -a "$SEED/state/." state/
+            cp -a state/. source/state/
+          fi
+          compgen -G 'source/state/aicrypto*.sqlite' >/dev/null
+          test -f source/state/runtime.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: source/requirements.txt
+
+      - name: Install dependencies
+        working-directory: source
+        run: python -m pip install -r requirements.txt
+
+      - name: Compile modules and run tests
+        working-directory: source
+        run: |
+          python -m compileall -q aicrypto tests
+          python -m unittest discover -s tests -v
+
+      - name: Run one bounded paper cycle
+        working-directory: source
+        run: python -m aicrypto
+
+      - name: Persist updated state in Zied-backtest
+        run: |
+          set -euo pipefail
+          mkdir -p state dashboard
+          rsync -a --delete source/state/ state/
+          if [ -f source/docs/data.json ]; then
+            cp source/docs/data.json dashboard/data.json
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state/ dashboard/
+          if git diff --cached --quiet; then
+            echo "No state changes to publish."
+          else
+            git commit -m "chore: persist Aicrypto runtime state"
+            git push origin HEAD:main
+          fi
