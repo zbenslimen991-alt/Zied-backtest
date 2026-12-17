@@ -51,27 +51,38 @@ jobs:
           set -euo pipefail
           TAG="aicrypto-state"
           mkdir -p source/state
+
+          # Start from the complete tracked migration seed when it exists.
+          # Release assets then overlay newer canonical files.
+          has_seed=false
+          if [ -f state/runtime.json ] && compgen -G 'state/aicrypto*.sqlite' >/dev/null; then
+            cp -a state/. source/state/
+            has_seed=true
+            echo "Loaded complete tracked state seed."
+          fi
+
           if gh release view "$TAG" >/dev/null 2>&1; then
             mkdir -p "$RUNNER_TEMP/state-assets"
-            gh release download "$TAG" --pattern 'state__*' --dir "$RUNNER_TEMP/state-assets"
+            gh release download "$TAG" --pattern 'state__*' --dir "$RUNNER_TEMP/state-assets" || true
             shopt -s nullglob
             assets=("$RUNNER_TEMP"/state-assets/state__*)
-            if [ "${#assets[@]}" -eq 0 ]; then
-              echo "::error::State release exists but contains no state assets."
-              exit 1
-            fi
             for asset in "${assets[@]}"; do
               name="${asset##*/}"
               cp "$asset" "source/state/${name#state__}"
             done
-            echo "Restored canonical state from stable release assets."
-          elif [ -f state/runtime.json ] && compgen -G 'state/aicrypto*.sqlite' >/dev/null; then
-            echo "Migrating the existing Git-tracked state into release assets."
-            cp -a state/. source/state/
-          else
+            if [ "${#assets[@]}" -gt 0 ]; then
+              echo "Overlaid canonical release state assets."
+            elif [ "$has_seed" = false ]; then
+              echo "::error::State release has no state assets and no complete tracked seed."
+              exit 1
+            else
+              echo "Release migration is incomplete; continuing from the intact tracked seed."
+            fi
+          elif [ "$has_seed" = false ]; then
             echo "::error::No canonical release state or complete migration seed found."
             exit 1
           fi
+
           compgen -G 'source/state/aicrypto*.sqlite' >/dev/null
           test -f source/state/runtime.json
 
@@ -124,6 +135,30 @@ jobs:
           fi
 
           shopt -s nullglob
+
+          # Recover any asset uploaded by an interrupted earlier run.
+          # gh release upload FILE#LABEL stores LABEL as the asset label,
+          # not as its filename; use the label only to locate its asset ID.
+          assets_json="$(gh release view "$TAG" --json assets)"
+          while IFS=$'\t' read -r asset_id asset_label asset_name; do
+            [ -n "$asset_id" ] || continue
+            case "$asset_label" in
+              upload__*__*)
+                remainder="${asset_label#upload__}"
+                base="${remainder%__*}"
+                stable_name="state__${base}"
+                existing_id="$(printf '%s' "$assets_json" | jq -r --arg n "$stable_name" '.assets[] | select(.name == $n) | .id' | head -n 1)"
+                if [ -z "$existing_id" ]; then
+                  echo "Recovering interrupted state upload: $base"
+                  gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/assets/${asset_id}" -f name="$stable_name"
+                else
+                  echo "Removing redundant interrupted upload: $asset_label"
+                  gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${asset_id}"
+                fi
+                ;;
+            esac
+          done < <(printf '%s' "$assets_json" | jq -r '.assets[] | [.id, (.label // ""), .name] | @tsv')
+
           for file in state/*; do
             [ -f "$file" ] || continue
             base="${file##*/}"
@@ -140,9 +175,13 @@ jobs:
             echo "Publishing changed state asset: $base"
             gh release upload "$TAG" "$file#${temp_name}" --clobber
             assets_json="$(gh release view "$TAG" --json assets)"
-            new_id="$(printf '%s' "$assets_json" | jq -r --arg n "$temp_name" '.assets[] | select(.name == $n) | .id' | head -n 1)"
+            new_id="$(printf '%s' "$assets_json" | jq -r --arg n "$temp_name" '.assets[] | select(.label == $n) | .id' | head -n 1)"
             old_id="$(printf '%s' "$assets_json" | jq -r --arg n "$stable_name" '.assets[] | select(.name == $n) | .id' | head -n 1)"
 
+            if [ -z "$new_id" ]; then
+              echo "::error::Uploaded asset ID could not be found by its label: $temp_name"
+              exit 1
+            fi
             if [ -n "$old_id" ]; then
               gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${old_id}"
             fi
