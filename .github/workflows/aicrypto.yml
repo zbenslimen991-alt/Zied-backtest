@@ -34,6 +34,7 @@ jobs:
             config.py
             requirements.txt
             tests
+            docs
           sparse-checkout-cone-mode: true
 
       - name: Bootstrap or restore canonical state
