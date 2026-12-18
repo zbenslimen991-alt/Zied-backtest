@@ -133,56 +133,17 @@ jobs:
 
           shopt -s nullglob
 
-          # Recover any asset uploaded by an interrupted earlier run.
-          # gh release upload FILE#LABEL stores LABEL as the asset label,
-          # not as its filename; use the label only to locate its asset ID.
-          assets_json="$(gh release view "$TAG" --json assets)"
-          while IFS=$'\t' read -r asset_id asset_label asset_name; do
-            [ -n "$asset_id" ] || continue
-            case "$asset_label" in
-              upload__*__*)
-                remainder="${asset_label#upload__}"
-                base="${remainder%__*}"
-                stable_name="state__${base}"
-                existing_id="$(printf '%s' "$assets_json" | jq -r --arg n "$stable_name" '.assets[] | select(.name == $n) | .id' | head -n 1)"
-                if [ -z "$existing_id" ]; then
-                  echo "Recovering interrupted state upload: $base"
-                  gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/assets/${asset_id}" -f name="$stable_name"
-                else
-                  echo "Removing redundant interrupted upload: $asset_label"
-                  gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${asset_id}"
-                fi
-                ;;
-            esac
-          done < <(printf '%s' "$assets_json" | jq -r '.assets[] | [.id, (.label // ""), .name] | @tsv')
-
+          # Upload each state file under a stable release-asset filename.
+          # Copy to a prefixed filename first so no PATCH/rename API is needed.
+          # --clobber replaces the previous asset with the same stable name.
           for file in state/*; do
             [ -f "$file" ] || continue
             base="${file##*/}"
             stable_name="state__${base}"
-            local_digest="sha256:$(sha256sum "$file" | awk '{print $1}')"
-            assets_json="$(gh release view "$TAG" --json assets)"
-            remote_digest="$(printf '%s' "$assets_json" | jq -r --arg n "$stable_name" '.assets[] | select(.name == $n) | .digest // empty' | head -n 1)"
-            if [ "$remote_digest" = "$local_digest" ]; then
-              echo "Unchanged state asset: $base"
-              continue
-            fi
-
-            temp_name="upload__${base}__${GITHUB_RUN_ID}"
-            echo "Publishing changed state asset: $base"
-            gh release upload "$TAG" "$file#${temp_name}" --clobber
-            assets_json="$(gh release view "$TAG" --json assets)"
-            new_id="$(printf '%s' "$assets_json" | jq -r --arg n "$temp_name" '.assets[] | select(.label == $n) | .id' | head -n 1)"
-            old_id="$(printf '%s' "$assets_json" | jq -r --arg n "$stable_name" '.assets[] | select(.name == $n) | .id' | head -n 1)"
-
-            if [ -z "$new_id" ]; then
-              echo "::error::Uploaded asset ID could not be found by its label: $temp_name"
-              exit 1
-            fi
-            if [ -n "$old_id" ]; then
-              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${old_id}"
-            fi
-            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/assets/${new_id}" -f name="$stable_name"
+            upload_file="$RUNNER_TEMP/$stable_name"
+            cp "$file" "$upload_file"
+            echo "Publishing canonical state asset: $stable_name"
+            gh release upload "$TAG" "$upload_file" --clobber
           done
 
           # The release assets are now the canonical state. Remove only the
