@@ -1,28 +1,21 @@
-name: Aicrypto Scanner Chain
+name: Aicrypto Scanner Manual Dispatch
 
 on:
-  workflow_run:
-    workflows: ["Aicrypto Scanner (external state)"]
-    types: [completed]
-    branches: [main]
+  # Automatic chaining is disabled; the scanner runs on the hourly schedule.
+  workflow_dispatch:
 
 permissions:
   actions: write
   contents: read
 
-concurrency:
-  group: aicrypto-scanner-chain
-  cancel-in-progress: false
-
 jobs:
-  dispatch-next-cycle:
-    if: github.event.workflow_run.conclusion == 'success'
+  dispatch-scanner:
     runs-on: ubuntu-latest
     steps:
-      - name: Start the next scanner cycle after the previous cycle completed
+      - name: Start one scanner cycle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh workflow run aicrypto.yml --repo zbenslimen991-alt/Zied-backtest --ref main
-          echo "Next Aicrypto Scanner cycle dispatched."
+          echo "Aicrypto Scanner cycle dispatched."
