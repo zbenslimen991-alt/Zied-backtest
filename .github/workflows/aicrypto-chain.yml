@@ -1,0 +1,28 @@
+name: Aicrypto Scanner Chain
+
+on:
+  workflow_run:
+    workflows: ["Aicrypto Scanner (external state)"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: aicrypto-scanner-chain
+  cancel-in-progress: false
+
+jobs:
+  dispatch-next-cycle:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the next scanner cycle after the previous cycle completed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run aicrypto.yml --ref main
+          echo "Next Aicrypto Scanner cycle dispatched."
