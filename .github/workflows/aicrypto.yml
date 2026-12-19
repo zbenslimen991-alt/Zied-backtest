@@ -6,9 +6,9 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/aicrypto.yml"
-  # GitHub Actions cron is UTC. Minute 39 is also minute 39 in Tunisia.
+  # GitHub Actions cron is UTC. Minute 38 is also minute 38 in Tunisia.
   schedule:
-    - cron: "39 * * * *"
+    - cron: "38 * * * *"
   workflow_dispatch:
 
 permissions:
